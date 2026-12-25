@@ -6,6 +6,7 @@ namespace App\Infrastructure\Slack\UseCase\Command;
 
 use App\Infrastructure\Slack\Exception\SlackNotificationPersistenceException;
 use App\Infrastructure\Slack\Repository\LeaveRequestSlackNotificationRepositoryInterface;
+use App\Infrastructure\Slack\Service\SlackMessageTranslator;
 use App\Shared\DTO\LeaveRequest\LeaveRequestDTO;
 use App\Shared\Enum\LeaveRequestStatusEnum;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
@@ -22,6 +23,7 @@ class NotifyNewLeaveRequestCommandHandler
         private readonly UrlGeneratorInterface $urlGenerator,
         private readonly ChatterInterface $chatter,
         private readonly LeaveRequestSlackNotificationRepositoryInterface $slackNotificationRepository,
+        private readonly SlackMessageTranslator $messages,
     ) {
     }
 
@@ -35,7 +37,7 @@ class NotifyNewLeaveRequestCommandHandler
                     'text' => [
                         'type' => 'plain_text',
                         'text' => sprintf(
-                            'New absence request from %s %s',
+                            $this->messages->trans('request.new.header'),
                             $leaveRequestDTO->user->firstName,
                             $leaveRequestDTO->user->lastName
                         ),
@@ -50,12 +52,12 @@ class NotifyNewLeaveRequestCommandHandler
                     'fields' => [
                         [
                             'type' => 'mrkdwn',
-                            'text' => sprintf('*Type:* %s', $leaveRequestDTO->leaveType->name),
+                            'text' => sprintf($this->messages->trans('common.type'), $leaveRequestDTO->leaveType->name),
                         ],
                         [
                             'type' => 'mrkdwn',
                             'text' => sprintf(
-                                '*Created by:* <%s|%s %s>',
+                                $this->messages->trans('request.new.created_by'),
                                 $this->urlGenerator->generate(
                                     'app_dashboard_app_users_detail',
                                     ['entityId' => $leaveRequestDTO->user->id],
@@ -73,9 +75,9 @@ class NotifyNewLeaveRequestCommandHandler
                         [
                             'type' => 'mrkdwn',
                             'text' => sprintf(
-                                '*When:* %s - %s',
-                                $leaveRequestDTO->startDate->format('M d, Y'),
-                                $leaveRequestDTO->endDate->format('M d, Y')
+                                $this->messages->trans('common.when'),
+                                $leaveRequestDTO->startDate->format($this->messages->trans('date.full')),
+                                $leaveRequestDTO->endDate->format($this->messages->trans('date.full'))
                             ),
                         ],
                     ],
@@ -85,7 +87,7 @@ class NotifyNewLeaveRequestCommandHandler
                     'elements' => [
                         [
                             'type' => 'button',
-                            'text' => ['type' => 'plain_text', 'text' => ' ✅ Approve ', 'emoji' => true],
+                            'text' => ['type' => 'plain_text', 'text' => $this->messages->trans('request.new.approve'), 'emoji' => true],
                             'style' => 'primary',
                             'value' => sprintf(
                                 'leave-request_%s_%s',
@@ -95,7 +97,7 @@ class NotifyNewLeaveRequestCommandHandler
                         ],
                         [
                             'type' => 'button',
-                            'text' => ['type' => 'plain_text', 'text' => ' 🚫 Reject ', 'emoji' => true],
+                            'text' => ['type' => 'plain_text', 'text' => $this->messages->trans('request.new.reject'), 'emoji' => true],
                             'value' => sprintf(
                                 'leave-request_%s_%s',
                                 LeaveRequestStatusEnum::Rejected->value,
@@ -107,7 +109,7 @@ class NotifyNewLeaveRequestCommandHandler
             ],
         ]);
 
-        $sentMessage = $this->chatter->send(new ChatMessage('Absence Approval Request')->options($options));
+        $sentMessage = $this->chatter->send(new ChatMessage($this->messages->trans('request.new.subject'))->options($options));
 
         if (null !== $sentMessage && null !== $sentMessage->getMessageId()) {
             try {
