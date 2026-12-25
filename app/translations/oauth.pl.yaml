@@ -1,0 +1,46 @@
+# Nieoficjalne polskie tłumaczenie Who's OOO.
+brand: Who's OOO
+consent:
+  title: Autoryzuj aplikację
+  heading: Połącz aplikację
+  intro: Ta aplikacja prosi o połączenie z Twoim kontem w organizacji %organization_name%.
+  account: Zalogowano jako
+  client: Aplikacja
+  unverified: (nazwa niezweryfikowana)
+  published_by: 'Wydawca: %host%'
+  static_client: (dodane przez administratora)
+  loopback_notice: Dostęp zostanie przekazany aplikacji na tym komputerze. Kontynuuj tylko wtedy, gdy samodzielnie zainicjowano
+    to połączenie.
+  redirect_host: Host przekierowania
+  scopes: 'Ta aplikacja będzie mogła:'
+  deny: Odmów
+  allow: Zezwól
+scope:
+  leave:read: Odczytywać Twoje wnioski, saldo i rodzaje nieobecności
+  leave:write: Składać i wycofywać Twoje wnioski urlopowe
+oauth:
+  error:
+    invalid_request:
+      title: Nieprawidłowe żądanie autoryzacji
+      text: Aplikacja wysłała nieprawidłowe żądanie autoryzacji.
+    invalid_client:
+      title: Nieznana aplikacja
+      text: Nie można zidentyfikować aplikacji. Jej identyfikator klienta jest nieznany lub metadane są nieprawidłowe.
+    temporarily_unavailable:
+      title: Dane aplikacji niedostępne
+      text: Nie udało się wczytać danych aplikacji. Spróbuj ponownie za kilka minut.
+    invalid_redirect_uri:
+      title: Nieprawidłowy adres przekierowania
+      text: Adres przekierowania aplikacji nie jest zarejestrowany.
+    server_error:
+      title: Autoryzacja niedostępna
+      text: Autoryzacja jest tymczasowo niedostępna. Spróbuj ponownie później.
+    invalid_scope:
+      title: Nieprawidłowe uprawnienia
+      text: Aplikacja zażądała niedostępnych uprawnień.
+    invalid_target:
+      title: Nieprawidłowy zasób
+      text: Aplikacja zażądała nieobsługiwanego zasobu.
+    rate_limited:
+      title: Zbyt wiele decyzji autoryzacyjnych
+      text: Poczekaj przed podjęciem kolejnej decyzji autoryzacyjnej.

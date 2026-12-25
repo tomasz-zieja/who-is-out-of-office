@@ -1,0 +1,85 @@
+# Nieoficjalne polskie tłumaczenie Who's OOO.
+mcp:
+  server:
+    title: Who's OOO
+    description: System planowania nieobecności pracowników. Umożliwia przeglądanie własnych nieobecności oraz składanie i
+      wycofywanie wniosków.
+    instructions: 'Who''s OOO to system planowania nieobecności pracowników. Używaj tego serwera do obsługi wyłącznie nieobecności
+      zalogowanego użytkownika: pozostałych dni, przeszłych i przyszłych wniosków, składania i wycofywania wniosków. Serwer
+      nie widzi ani nie zmienia nieobecności innych osób oraz nie zatwierdza ani nie odrzuca wniosków.
+
+      Aby złożyć wniosek: wywołaj list_leave_types, aby uzyskać identyfikator rodzaju nieobecności, list_leave_requests, aby
+      sprawdzić oczekujące lub zatwierdzone wnioski w tych samych terminach (serwer nie odrzuca nakładających się wniosków),
+      oraz get_leave_balance, jeśli rodzaj wpływa na saldo. Potwierdź rodzaj i daty z użytkownikiem, a następnie wywołaj submit_leave_request.
+
+      Aby wycofać wniosek, wywołaj list_leave_requests, aby znaleźć jego identyfikator, potwierdź z użytkownikiem właściwy
+      wniosek, a następnie wywołaj withdraw_leave_request.
+
+      Nie ma narzędzia edycji. Aby zmienić daty lub rodzaj, wycofaj wniosek i złóż nowy.
+
+      Jeśli wywołanie submit nie powiedzie się bez wyraźnej przyczyny, przed ponowieniem sprawdź list_leave_requests, aby
+      nie składać dwukrotnie tego samego wniosku.
+
+      Daty mają format YYYY-MM-DD. Wnioski składa się na pełne dni.
+
+      '
+  tool:
+    list_leave_requests:
+      title: Wyświetl moje wnioski urlopowe
+      description: Zwraca własne przeszłe i przyszłe wnioski zalogowanego użytkownika, opcjonalnie filtrowane według statusu.
+        Służy do sprawdzania planowanych i przeszłych nieobecności, nakładania się terminów przed złożeniem nowego wniosku
+        oraz identyfikatora potrzebnego do wycofania wniosku. Każdy element zawiera id, leaveType (identyfikator i nazwa),
+        status, startDate, endDate i workDays. Wyniki nie są sortowane ani stronicowane. Nie pokazuje nieobecności innych
+        osób. Wymaga uprawnienia leave:read.
+      input:
+        status: 'Zwróć tylko wnioski o tych statusach. Pomiń parametr lub podaj pustą listę, aby zwrócić wszystkie. pending:
+          oczekuje na decyzję. approved: zatwierdzony. rejected: odrzucony. cancelled: anulowany w trakcie oczekiwania. withdrawn:
+          wycofany przez użytkownika.'
+    get_leave_balance:
+      title: Sprawdź moje saldo urlopu
+      description: 'Zwraca saldo urlopu zalogowanego użytkownika: currentBalanceDays (pozostałe dni), annualAllowanceDays
+        (roczny wymiar) i balanceResetDate (data kolejnego odnowienia salda). Dni ze złożonych wniosków wpływających na saldo,
+        także oczekujących, zostały już odjęte, więc nie odejmuj ich ponownie. Użyj, gdy użytkownik pyta o dostępne dni lub
+        przed złożeniem wniosku wpływającego na saldo. Wymaga uprawnienia leave:read.'
+    list_leave_types:
+      title: Wyświetl rodzaje nieobecności
+      description: Zwraca dostępne rodzaje nieobecności, każdy z polami id, name i affectsBalance. Wywołaj przed submit_leave_request,
+        aby uzyskać leaveTypeId; dopasuj nazwę do intencji użytkownika i zapytaj, jeśli pasuje więcej niż jedna. Gdy affectsBalance
+        jest true, dni robocze są odejmowane od salda, a ograniczenia wyprzedzenia, długości i salda mają zastosowanie. Wymaga
+        uprawnienia leave:read.
+    submit_leave_request:
+      title: Złóż wniosek urlopowy
+      description: Tworzy wniosek zalogowanego użytkownika ze statusem pending i powiadamia osoby zatwierdzające. Jest to
+        rzeczywisty wniosek, więc najpierw potwierdź rodzaj nieobecności i daty z użytkownikiem. Dla rodzajów z affectsBalance
+        równym true dni robocze są natychmiast odejmowane od salda; wniosek zostaje odrzucony, gdy rozpoczyna się za wcześnie,
+        jest za długi, nie obejmuje dni roboczych lub przekracza saldo. Dni robocze zależą od harmonogramu pracy użytkownika
+        i świąt. Nakładające się wnioski nie są odrzucane, a dwukrotne wywołanie tworzy dwa wnioski. Wniosek może zostać później
+        zatwierdzony automatycznie, jeśli firma włączyła tę funkcję. Zwraca id, leaveType, status, startDate, endDate i workDays.
+        Wymaga uprawnienia leave:write.
+      input:
+        leaveTypeId: UUID rodzaju nieobecności, z pola id zwracanego przez list_leave_types.
+        startDate: Pierwszy dzień nieobecności w formacie YYYY-MM-DD. Musi mieścić się między 1 stycznia poprzedniego roku
+          a 31 grudnia następnego roku.
+        endDate: Ostatni dzień nieobecności, włącznie, w formacie YYYY-MM-DD. W przypadku jednego dnia użyj wartości startDate.
+          Nie może być wcześniejszy niż startDate i musi mieścić się w tym samym zakresie dat.
+    withdraw_leave_request:
+      title: Wycofaj wniosek urlopowy
+      description: Wycofuje jeden z własnych oczekujących lub zatwierdzonych wniosków zalogowanego użytkownika oraz wysyła
+        e-mail do jego przełożonego, o ile został przypisany. Odjęte dni wracają do salda. Działa również dla zatwierdzonych
+        nieobecności, także przeszłych, i nie można tego cofnąć, więc najpierw potwierdź z użytkownikiem właściwy wniosek.
+        Wniosków odrzuconych, anulowanych i już wycofanych nie można wycofać. Zwraca wniosek ze statusem withdrawn. Wymaga
+        uprawnienia leave:write.
+      input:
+        leaveRequestId: UUID wniosku z pola id zwracanego przez list_leave_requests lub submit_leave_request.
+  error:
+    forbidden: Nie masz uprawnień do użycia tego narzędzia. Poproś użytkownika o ponowne połączenie z serwerem i nadanie wymaganego
+      dostępu lub o kontakt z administratorem, jeśli problem nadal występuje.
+    invalid_id: Identyfikator nie jest poprawnym UUID. Użyj id zwróconego przez list_leave_types lub list_leave_requests.
+    invalid_date: Daty muszą mieć format YYYY-MM-DD i mieścić się między %from% a %to%. Popraw startDate i endDate, a następnie
+      spróbuj ponownie.
+    invalid_status: 'Nieznany status "%status%". Użyj jednego z następujących: %statuses%.'
+    leave_request_not_found: Nie masz wniosku o tym identyfikatorze. Wywołaj list_leave_requests, aby uzyskać aktualne identyfikatory.
+    not_withdrawable: Można wycofać jedynie oczekujące lub zatwierdzone wnioski. Wywołaj list_leave_requests, aby sprawdzić
+      status.
+    status_changed: Status wniosku zmienił się w trakcie wycofywania. Wywołaj list_leave_requests, aby sprawdzić aktualny
+      status przed ponowieniem.

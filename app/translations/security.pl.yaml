@@ -1,0 +1,8 @@
+# Nieoficjalne polskie tłumaczenie Who's OOO.
+error:
+  account_not_active: Twoje konto nie jest aktywne.
+Too many failed login attempts, please try again later.: Zbyt wiele nieudanych prób logowania. Spróbuj ponownie później.
+Too many failed login attempts, please try again in %minutes% minute.: Zbyt wiele nieudanych prób logowania. Spróbuj ponownie
+  za %minutes% min.
+Too many failed login attempts, please try again in %minutes% minutes.: Zbyt wiele nieudanych prób logowania. Spróbuj ponownie
+  za %minutes% min.

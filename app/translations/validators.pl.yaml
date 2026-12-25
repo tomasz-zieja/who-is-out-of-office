@@ -1,0 +1,23 @@
+# Nieoficjalne polskie tłumaczenie Who's OOO.
+user:
+  profile_image:
+    too_large: Zdjęcie jest za duże. Maksymalny rozmiar to 15 MB.
+    too_many_pixels: Zdjęcie ma zbyt wiele pikseli. Wybierz zdjęcie do 25 megapikseli.
+    not_processable: Nie można odczytać zdjęcia. Animowane obrazy nie są obsługiwane. Wybierz JPEG, PNG lub statyczny WebP.
+    request_too_large: Nie zapisano zmian, ponieważ zdjęcie ma więcej niż 15 MB. Wybierz mniejsze zdjęcie i ponownie wprowadź
+      zmiany.
+  adjust_balance:
+    validation:
+      non_zero: Korekta musi zmieniać saldo.
+      range: Korekta musi mieścić się w zakresie od {{ min }} do {{ max }} dni.
+leave_request:
+  validation:
+    unknown_leave_type: Wybrany rodzaj nieobecności jest niedostępny.
+    invalid_date_range: Data zakończenia nieobecności nie może być wcześniejsza od daty rozpoczęcia.
+    outside_date_window: Nieobecność można zgłosić tylko w okresie od %from% do %to%.
+    min_notice: Wniosek należy złożyć co najmniej %days% dni wcześniej.
+    max_consecutive_days: Wniosek nie może obejmować więcej niż %days% kolejnych dni roboczych.
+    no_workdays: Wybrany okres nie obejmuje żadnych dni roboczych.
+    insufficient_balance: Nie masz wystarczającego salda urlopu na ten wniosek.
+Passwords must match.: Hasła muszą być identyczne.
+Enter a 6-digit code: Wprowadź 6-cyfrowy kod.

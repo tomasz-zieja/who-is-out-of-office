@@ -1,0 +1,1042 @@
+# Nieoficjalne polskie tłumaczenie Who's OOO.
+role:
+  admin: Administrator
+  manager: Przełożony
+  user: Użytkownik
+menu:
+  organization_chart: Struktura organizacyjna
+  items:
+    logout: Wyloguj
+    dashboard: Pulpit
+    my_team: Moja organizacja
+    leave_request_types: Rodzaje nieobecności
+    app_settings: Ustawienia aplikacji
+    profile: Ustawienia profilu
+    calendar: Kalendarz
+    organization_chart: Struktura organizacyjna
+    absence_requests: Wnioski o nieobecność
+    public_holidays: Dni ustawowo wolne
+    team_leave_requests: Wnioski zespołu
+    team_members: Członkowie zespołu
+    notifications: Powiadomienia
+    integrations: Integracje
+    account_security: Bezpieczeństwo
+    appearance: Wygląd
+    connected_apps: Połączone aplikacje
+    balance_history: Historia salda
+  section:
+    my_team: Mój zespół
+    organization: Organizacja
+    settings: Ustawienia
+    account: Konto
+topbar:
+  whats_new: Co nowego
+  unread_notifications: 'Nieprzeczytane: %count%'
+sidebar:
+  visit_homepage: Odwiedź whoisooo.app
+  section:
+    my_leave: Moje nieobecności
+    my_team: Mój zespół
+    organization: Organizacja
+    settings: Ustawienia
+    account: Konto
+  theme_toggle: Przełącz tryb ciemny
+  collapse: Przełącz panel boczny
+  menu: Otwórz menu
+dropdown:
+  my_profile: Mój profil
+  appearance: Wygląd
+  slack_connected: Slack połączony
+  slack_not_configured: Slack nieskonfigurowany
+  theme: Motyw
+  theme_light: Jasny
+  theme_dark: Ciemny
+  theme_auto: Automatyczny
+  sign_out: Wyloguj się
+  palette: Paleta kolorów
+bottom_nav:
+  label: Menu główne
+  home: Start
+  calendar: Kalendarz
+  request: Złóż wniosek
+  requests: Wnioski
+  team_requests: Zespół
+  profile: Profil
+common:
+  close: Zamknij
+dashboard:
+  balance:
+    view_history: Zobacz historię
+  avatar_alt: 'Zdjęcie profilowe: %first_name% %last_name%'
+  title:
+    my_team: Mój zespół
+    employee: Pracownik
+    absences: Nieobecności
+    upcoming_absences: Nadchodzące nieobecności
+    slack: Powiadomienia Slack
+    birthdays: Okazje do świętowania
+  birthdays:
+    no_upcoming: Brak nadchodzących urodzin
+  work_anniversaries:
+    title: Rocznice rozpoczęcia pracy
+    no_upcoming: Brak nadchodzących rocznic rozpoczęcia pracy
+    years_short: '%count% l.'
+  slack:
+    member_id: 'Identyfikator użytkownika Slack: %id%'
+  my_team:
+    members: osób
+    empty: Brak członków zespołu
+  whos_out_today:
+    title: Kto jest dziś nieobecny
+    count: 'Liczba osób: %count%'
+    empty: Dzisiaj wszyscy są obecni
+    returns: 'Powrót: %date%'
+    showing: Wyświetlono %visible% z %total%
+    see_all: Zobacz kalendarz
+  week_strip:
+    title: W tym tygodniu
+    out: nieobecni
+    prev: Poprzedni tydzień
+    next: Następny tydzień
+  upcoming_absences:
+    empty: Brak nadchodzących nieobecności
+  stats:
+    pending_requests: Oczekujące wnioski
+    awaiting_approval: Do zatwierdzenia
+    on_leave_today: Dziś nieobecni
+    team_members: Członkowie zespołu
+    absences_this_week: Nieobecności w tym tygodniu
+    vacation_balance: Moje saldo urlopu
+    days: dni
+  welcome:
+    greeting: Dzień dobry, %name%
+    greeting_morning: Dzień dobry
+    greeting_afternoon: Dzień dobry
+    greeting_evening: Dobry wieczór
+    balance: 'Pozostała liczba dni urlopu w tym roku: %days%'
+    request_leave: Złóż wniosek
+    view_calendar: Zobacz kalendarz
+  recent_requests:
+    title: Oczekujące wnioski
+    view_all: Zobacz wszystkie
+    col:
+      employee: Pracownik
+      type: Rodzaj
+      dates: Daty
+      duration: Czas trwania
+      status: Status
+      actions: Operacje
+    action:
+      view: Zobacz szczegóły
+      approve: Zatwierdź wniosek
+      reject: Odrzuć wniosek
+    showing: Wyświetlono %count% z %total% wniosków
+    see_all: Zobacz wszystkie wnioski
+    empty: Brak ostatnich wniosków
+    duration: '%count% dzień|%count% dni|%count% dni'
+    duration_short: '%count% dn.'
+  leave_balances:
+    title: Salda urlopowe
+    empty: Nie skonfigurowano rodzajów nieobecności
+    attribution_note: Wykorzystane dni przypisywane są do okresu urlopowego obejmującego datę rozpoczęcia nieobecności.
+  quick_links:
+    title: Skróty
+    new_request: Nowy wniosek urlopowy
+    team_calendar: Kalendarz zespołu
+    leave_requests: Wnioski urlopowe
+    team_leave_requests: Wnioski zespołu
+    app_settings: Ustawienia aplikacji
+    my_profile: Mój profil
+leave_request:
+  status:
+    pending: Oczekujący
+    approved: Zatwierdzony
+    rejected: Odrzucony
+    cancelled: Anulowany
+    withdrawn: Wycofany
+  action:
+    approve_confirm_title: Zatwierdzenie wniosku
+    approve_confirm_body: Czy na pewno chcesz zatwierdzić ten wniosek?
+    approve_confirm_action: Zatwierdź
+    reject_confirm_title: Odrzucenie wniosku
+    reject_confirm_body: Czy na pewno chcesz odrzucić ten wniosek?
+    reject_confirm_action: Odrzuć
+    withdraw_confirm_title: Wycofanie wniosku
+    withdraw_confirm_body: Czy na pewno chcesz wycofać ten wniosek?
+    withdraw_confirm_action: Wycofaj
+    cancel: Anuluj
+    success:
+      approved: Wniosek został zatwierdzony.
+      rejected: Wniosek został odrzucony.
+      withdrawn: Wniosek został wycofany.
+    error:
+      generic: Coś poszło nie tak.
+      network: Błąd połączenia. Spróbuj ponownie.
+      invalid_csrf: Nieprawidłowy token CSRF.
+      access_denied: Odmowa dostępu.
+      status_changed: Status wniosku został już zmieniony.
+      only_pending_or_approved_withdraw: Można wycofać tylko oczekujące lub zatwierdzone wnioski.
+      only_pending_approve: Można zatwierdzić tylko oczekujące wnioski.
+      only_pending_reject: Można odrzucić tylko oczekujące wnioski.
+  new:
+    flash:
+      created: Wniosek został utworzony.
+    page_title: Nowy wniosek o nieobecność
+    heading: Utwórz nowy wniosek o nieobecność
+    cancel: Anuluj
+    submit: Złóż wniosek
+    loading: Ładowanie...
+    info_box: 'Wykorzystane dni robocze: <strong>%workdays%</strong>. Pozostałe saldo: <strong>%remaining%</strong>.'
+    min_notice_box: Wniosek należy złożyć co najmniej <strong>%days%</strong> dni przed rozpoczęciem nieobecności.
+    max_consecutive_box: Wniosek nie może obejmować więcej niż <strong>%days%</strong> kolejnych dni roboczych.
+    no_balance_box: 'Nie masz wystarczającego salda urlopu na ten wniosek.</br>Pozostała liczba dni urlopu: <strong>%remaining%</strong>.'
+calendar:
+  page_title: Kalendarz zespołu
+  subscribe: Subskrybuj
+  subscription:
+    title: Subskrypcja kalendarza
+    url_label: Adres URL subskrypcji
+    copy_url: Kopiuj adres URL
+    copied: Skopiowano!
+    regenerate: Wygeneruj ponownie
+    regenerate_confirm_title: Wygeneruj nowy adres subskrypcji
+    regenerate_confirm_body: Spowoduje to unieważnienie obecnego adresu subskrypcji. Aplikacje kalendarza korzystające ze
+      starego adresu przestaną się synchronizować.
+    regenerate_confirm_action: Wygeneruj nowy adres
+    regenerate_cancel: Anuluj
+    regenerating: Generowanie...
+    regenerated: Wygenerowano!
+    description: Dodaj ten adres do Kalendarza Google, Outlooka lub Kalendarza Apple, aby automatycznie synchronizować nieobecności
+      zespołu.
+    regenerate_hint: Chcesz wygenerować nowy adres? Możesz to zrobić w sekcji
+    profile_settings_link: Ustawienia profilu
+  customize:
+    button: Dostosuj zawartość subskrypcji
+    modal:
+      title: Dostosuj subskrypcję kalendarza
+      hint: Pozostaw obie sekcje w trybie automatycznym, aby zawsze wyświetlać aktualny zespół oraz święta w Twoim kraju i
+        krajach członków zespołu.
+    section:
+      team: Członkowie zespołu
+      holidays: Kalendarze świąt
+    reset_to_auto: Przywróć tryb automatyczny
+    auto: Automatyczny
+    custom: Własne ustawienia
+    team:
+      empty_hint: Nie należysz jeszcze do zespołu, więc nie ma osób do uwzględnienia.
+      auto_note: Zespół jest aktualizowany automatycznie. Zmień ustawienia, aby przełączyć na tryb własny.
+    holidays:
+      empty_hint: Brak dostępnych kalendarzy świąt dla Twojego kraju i krajów członków zespołu.
+      auto_note: Święta w Twoim kraju i krajach członków zespołu są uwzględniane automatycznie.
+    action:
+      save: Zapisz
+      cancel: Anuluj
+    save_success: Zaktualizowano ustawienia subskrypcji.
+    save_error: Nie udało się zapisać ustawień. Spróbuj ponownie.
+    stale_suffix: (nie należy już do Twojego zespołu)
+    manager_badge: Przełożony
+    my_team_label: Mój zespół (%count%)
+    expand_reports: Pokaż bezpośrednich podwładnych
+    collapse_reports: Ukryj bezpośrednich podwładnych
+    include_reports_label: Uwzględnij osoby podległe użytkownikowi %name% (%count%)
+    include_reports_hint: 'Osoby podległe użytkownikowi %name%: %count% %people%.'
+    people_singular: osoba
+    people_plural: osób
+  filter:
+    leave_type: Rodzaj nieobecności
+    status: Status
+    all_types: Wszystkie rodzaje
+    all_statuses: Wszystkie statusy
+    status_pending: Oczekujący
+    status_approved: Zatwierdzony
+    colleagues: Współpracownicy
+    all_colleagues: Wszyscy
+    selected_count: 'Wybrano: %count%'
+    search_placeholder: Szukaj współpracowników...
+    select_all: Zaznacz wszystko
+    clear_all: Wyczyść wybór
+  popover:
+    type: Rodzaj
+    status: Status
+    dates: Daty
+    work_days: Dni robocze
+    days: dni
+    comment: Komentarz
+    date: Data
+    view_details: Zobacz pełne szczegóły
+    scope: Zakres
+    scope_global: Ogólnokrajowy
+    scope_regional: Regionalny
+user:
+  adjust_balance:
+    title: Skoryguj saldo urlopu
+    current: Aktualne saldo
+    delta: Zmiana
+    delta_help: Wartość dodatnia dodaje dni, ujemna je odejmuje.
+    reason: Powód
+    reason_help: Wymagany. Zostanie zapisany w historii zmian.
+    submit: Zapisz korektę
+    success: Saldo zostało skorygowane.
+  action:
+    reset_password_confirm_title: Zresetuj hasło
+    reset_password_confirm_body: Czy na pewno chcesz zresetować hasło tego użytkownika? Otrzyma on wiadomość e-mail z linkiem
+      do ustawienia nowego hasła.
+    reset_password_confirm_action: Zresetuj hasło
+    resend_invitation_confirm_title: Wyślij zaproszenie ponownie
+    resend_invitation_confirm_body: Czy na pewno chcesz ponownie wysłać zaproszenie? Wcześniejszy link do zaproszenia przestanie
+      działać.
+    resend_invitation_confirm_action: Wyślij zaproszenie ponownie
+    success:
+      reset_password: Link do resetowania hasła został dodany do kolejki wysyłki.
+      resend_invitation: Zaproszenie zostało dodane do kolejki wysyłki.
+    error:
+      invalid_csrf: Nieprawidłowy token CSRF.
+      user_inactive: Nie można zresetować hasła nieaktywnego użytkownika.
+      reset_failed: Nie udało się rozpocząć resetowania hasła. Spróbuj ponownie.
+      email_failed: Rozpoczęto resetowanie hasła, ale nie udało się dodać wiadomości do kolejki wysyłki. Spróbuj ponownie.
+      user_already_active: Ten użytkownik aktywował już swoje konto.
+      resend_failed: Nie udało się utworzyć nowego zaproszenia. Spróbuj ponownie.
+      invitation_email_failed: Utworzono zaproszenie, ale nie udało się dodać wiadomości do kolejki wysyłki. Spróbuj ponownie.
+      resend_conflict: Trwa już ponowna wysyłka tego zaproszenia. Spróbuj ponownie.
+      user_not_invited: Ten użytkownik nie ma oczekującego zaproszenia do ponownego wysłania.
+crud:
+  title:
+    leave_requests: Wnioski o nieobecność
+    team_leave_requests: Wnioski zespołu
+    team_members: Członkowie zespołu
+    user: Moja organizacja
+  user:
+    label:
+      singular: członek zespołu
+      plural: członkowie zespołu
+    action:
+      reset_password: Zresetuj hasło
+      resend_invitation: Wyślij zaproszenie ponownie
+      adjust_balance: Skoryguj saldo
+      balance_history: Historia salda
+    help:
+      current_leave_balance: Liczba dostępnych dni urlopu pracownika. Użyj opcji „Skoryguj saldo”, aby zmiana została zapisana
+        w historii.
+      absence_balance_reset_day: Data kolejnego rocznego odnowienia salda. Po utworzeniu pierwszego okresu urlopowego pracownika
+        pole jest tylko do odczytu.
+      roles: Każdy automatycznie otrzymuje rolę użytkownika. Rola administratora nie obejmuje roli przełożonego — zaznacz
+        obie, jeżeli są potrzebne.
+    field:
+      roles: Role
+  actions:
+    leave_requests:
+      new: Dodaj wniosek o nieobecność
+  leave_requests:
+    field:
+      auto_approve: Zatwierdzono automatycznie
+    auto_approve:
+      'yes': Tak
+      'no': Nie
+      none: '-'
+    auto_approve_countdown:
+      approving: Wkrótce nastąpi zatwierdzenie
+      overdue: Po terminie — wkrótce nastąpi zatwierdzenie
+      unit_days: d
+      unit_hours: h
+      unit_minutes: min
+      unit_seconds: s
+  team_leave_requests:
+    detail:
+      title: Szczegóły wniosku
+    fieldset:
+      request: Szczegóły wniosku
+      details: Szczegóły
+    field:
+      employee: Pracownik
+      type: Rodzaj
+      from: Od
+      to: Do
+      comment: Komentarz
+      status: Status
+      work_days: Dni robocze
+      approved_by: Zatwierdzający
+      auto_approved: Zatwierdzono automatycznie
+      created_at: Data złożenia
+    batch:
+      approve: Zatwierdź wybrane
+      reject: Odrzuć wybrane
+      flash:
+        approved: 'Zatwierdzono wnioski: %count%.'
+        rejected: 'Odrzucono wnioski: %count%.'
+  team_members:
+    detail:
+      title: Szczegóły członka zespołu
+    tab:
+      general: Ogólne
+      leave_balance: Saldo urlopu
+      details: Szczegóły
+    field:
+      first_name: Imię
+      last_name: Nazwisko
+      email: E-mail
+      role: Rola
+      start_date: Data rozpoczęcia
+      manager: Przełożony
+      annual_allowance: Roczny wymiar urlopu
+      current_balance: Aktualne saldo
+      balance_reset_day: Data odnowienia salda
+      birth_date: Data urodzenia
+      working_days: Dni robocze
+      active: Aktywny
+  user_profile:
+    edit:
+      page_title: Ustawienia profilu
+      title: Edytuj profil
+    section:
+      profile_info: Informacje o profilu
+      employee_of_record: Dane zatrudnienia
+      notifications: Powiadomienia
+      change_password: Zmień hasło
+    field:
+      first_name: Imię
+      last_name: Nazwisko
+      working_days: Dni robocze
+      holiday_calendar: Kalendarz świąt
+      holiday_calendar_placeholder: Wybierz kalendarz
+      subdivision_code: Region / województwo
+      subdivision_code_placeholder: Wszystkie regiony (tylko święta ogólnokrajowe)
+      subdivision_code_help: Wybierz region, aby wyświetlać tylko święta ogólnokrajowe i regionalne.
+      birth_date: Data urodzenia
+      birth_date_help: Jeśli podasz datę urodzenia, bot Who's OOO wyśle współpracownikom na Slacku przypomnienie przed Twoimi
+        urodzinami.
+      birth_date_help_without_slack: Jeśli podasz datę urodzenia, dzień i miesiąc Twoich urodzin pojawią się w sekcji „Okazje
+        do świętowania” na pulpicie wszystkich użytkowników przed tą datą.
+      contract_started_at: Data rozpoczęcia umowy
+      contract_started_at_help: Datę rozpoczęcia umowy ustalają kadry.
+      absence_balance_reset_day: Kolejne odnowienie salda urlopu
+      absence_balance_reset_day_help: Data kolejnego odnowienia salda urlopu, ustalana przez kadry.
+      has_celebrate_work_anniversary: Świętuj rocznicę rozpoczęcia pracy
+      has_celebrate_work_anniversary_help: Zaznacz, aby bot Who's OOO wysyłał współpracownikom coroczne przypomnienie na Slacku.
+      has_celebrate_work_anniversary_help_without_slack: Zaznacz, aby Twoja rocznica rozpoczęcia pracy pojawiała się co roku
+        w sekcji rocznic na pulpicie wszystkich użytkowników.
+      is_email_notifications_enabled: Otrzymuj powiadomienia e-mail
+      is_email_notifications_enabled_help: Po włączeniu będziesz otrzymywać powiadomienia e-mail o zmianach statusu wniosków.
+      profile_image: Zdjęcie profilowe
+      profile_image_help: JPEG, PNG lub WebP. Maks. %max_size% MB.
+      profile_image_change: Zmień zdjęcie
+      profile_image_remove: Usuń
+    action:
+      save_changes: Zapisz zmiany
+    flash:
+      updated: Profil został zaktualizowany!
+    slack_status_sync:
+      label: Automatycznie ustawiaj mój status Slack podczas nieobecności
+      help: Po włączeniu tej funkcji i skonfigurowaniu synchronizacji przez administratora status Slack zostanie ustawiony
+        w dniu rozpoczęcia nieobecności i usunięty następnego ranka po jej zakończeniu.
+      flash:
+        enabled: Włączono automatyczną synchronizację statusu Slack dla Twojego konta.
+        disabled: Wyłączono automatyczną synchronizację statusu Slack dla Twojego konta.
+        not_connected: Połącz konto Slack przed zmianą tego ustawienia.
+    connected_services:
+      title: Połączone usługi
+      slack:
+        title: Slack
+        connected: Połączono
+        not_connected: Niepołączone
+        member_id: 'Identyfikator użytkownika: %id%'
+        connect: Połącz Slack
+        manage: Zarządzaj
+        description: Otrzymuj na Slacku powiadomienia o wnioskach i aktualizacjach zespołu.
+        configure: Konfiguruj
+        modal_title: Konfiguracja integracji Slack
+        modal_field_label: Identyfikator użytkownika Slack
+        modal_field_help: Otwórz profil Slack, kliknij menu z trzema kropkami (…) i wybierz „Copy member ID”.
+        modal_save: Zapisz
+        modal_saving: Zapisywanie...
+        modal_disconnect: Rozłącz
+        modal_cancel: Anuluj
+      calendar:
+        title: Subskrypcja kalendarza
+        description: Subskrybuj nieobecności zespołu w swojej aplikacji kalendarza.
+        copy_url: Kopiuj adres URL
+        copied: Skopiowano!
+        regenerate: Wygeneruj ponownie
+        regenerate_confirm_title: Wygeneruj nowy adres subskrypcji
+        regenerate_confirm_body: Spowoduje to unieważnienie obecnego adresu subskrypcji. Aplikacje kalendarza korzystające
+          ze starego adresu przestaną się synchronizować.
+        regenerate_confirm_action: Wygeneruj nowy adres
+        regenerate_cancel: Anuluj
+        regenerating: Generowanie...
+        regenerated: Wygenerowano!
+  holiday_calendar:
+    index:
+      title: Dni ustawowo wolne
+      help: Nieaktywnych kalendarzy nie można już wybierać. Dotychczasowi użytkownicy nadal z nich korzystają, a kalendarze
+        są synchronizowane co roku.
+    detail:
+      title: Szczegóły kalendarza świąt
+    field:
+      country_code: Kod kraju
+      country_name: Kraj
+      holidays_count: Święta
+      holidays_list: Dni ustawowo wolne
+      is_active: Aktywny
+      last_synced_year: Ostatni zsynchronizowany rok
+      date: Data
+      name: Nazwa święta
+      no_holidays: Nie skonfigurowano świąt
+      scope: Zakres
+    badge:
+      global: Ogólnokrajowy
+      regional: Regionalny
+    action:
+      toggle_active: Zmień aktywność
+      sync_year: Synchronizuj %year%
+      import: Dodaj kalendarz
+    flash:
+      activated: Kalendarz dla kraju %country% został aktywowany.
+      deactivated: Kalendarz dla kraju %country% został dezaktywowany.
+      synced: Zsynchronizowano święta dla kraju %country% (%year%).
+      sync_year_not_allowed: Święta można synchronizować tylko dla roku %current_year% lub %next_year%.
+  holiday_import:
+    title: Importuj kalendarz świąt
+    panel:
+      title: Importuj dni ustawowo wolne
+      desc: Wybierz kraj, aby pobrać dni ustawowo wolne z API Nager.Date.
+    field:
+      country: Kraj
+      year: Rok
+    action:
+      import: Importuj kalendarz
+    flash:
+      success: Zaimportowano dni ustawowo wolne dla kraju %country% (%year%).
+  absence_request_type:
+    index:
+      title: Rodzaje nieobecności
+    create:
+      title: Utwórz nowy rodzaj nieobecności
+    edit:
+      title: Edytuj rodzaj nieobecności
+    detail:
+      title: Szczegóły rodzaju nieobecności
+    action:
+      new: Dodaj nowy rodzaj
+    sort:
+      help: Określa kolejność wyświetlania. Mniejsze liczby pojawiają się najpierw. Pozostaw puste, jeśli kolejność jest dowolna.
+    slack_status_emoji: Emoji statusu Slack
+    slack_status_emoji.help: 'Kod emoji Slack z dwukropkami, np. :palm_tree: — używany w automatycznym statusie podczas tego
+      rodzaju nieobecności. Pozostaw puste, aby użyć :calendar:.'
+  app_settings:
+    source_filename: Plik źródłowy ustawień aplikacji
+    edit:
+      title: Ustawienia aplikacji
+    panel:
+      leave_request: Ustawienia wniosków
+      leave_request_desc: Skonfiguruj automatyczne zatwierdzanie wniosków i jego opóźnienie.
+      leave_defaults: Domyślne wartości i limity urlopu
+      leave_defaults_desc: Ustaw domyślny wymiar urlopu i ograniczenia dotyczące wniosków dla całej firmy.
+      slack: Integracja Slack
+      slack_desc: Skonfiguruj powiadomienia Slack oraz automatyczne statusy nieobecnych użytkowników.
+      weekly_digest: Harmonogram podsumowania tygodniowego
+      weekly_digest_desc: Wybierz termin wysyłki tygodniowego podsumowania Slack. Zapisana zmiana obowiązuje od kolejnego
+        podsumowania. Jeżeli termin w tym tygodniu już minął, zmiana obowiązuje od następnego tygodnia.
+      organization: Organizacja
+      organization_desc: Nazwa organizacji wyświetlana w korespondencji elektronicznej i stopkach wiadomości.
+      mcp: Dostęp MCP
+      mcp_desc: Określ, czy integracje MCP i OAuth są dostępne dla połączonych aplikacji.
+    field:
+      auto_approve: Zatwierdzaj automatycznie
+      auto_approve_delay: Opóźnienie automatycznego zatwierdzania (minuty)
+      auto_approve_delay_help: Liczba minut do automatycznego zatwierdzenia wniosku
+      default_annual_allowance: Domyślny roczny wymiar urlopu (dni)
+      default_annual_allowance_help: Domyślna liczba dni urlopu rocznie dla nowych pracowników
+      min_notice_days: Minimalne wyprzedzenie (dni)
+      min_notice_days_help: Minimalna liczba dni wyprzedzenia przy składaniu wniosku (0 = brak minimum)
+      max_consecutive_days: Maksymalna liczba kolejnych dni
+      max_consecutive_days_help: Maksymalna liczba kolejnych dni w jednym wniosku (0 = bez limitu)
+      skip_weekend_holidays: Pomiń święta w weekendy
+      skip_weekend_holidays_help: Po włączeniu święta przypadające w sobotę lub niedzielę nie pojawią się w tygodniowym podsumowaniu
+        Slack.
+      mcp_enabled: Włącz dostęp MCP
+      mcp_enabled_help: Po włączeniu połączone aplikacje mogą korzystać z integracji MCP i OAuth.
+      slack_status_sync_enabled: Włącz automatyczną synchronizację statusu Slack
+      slack_status_sync_enabled_help: Po włączeniu status Slack będzie automatycznie ustawiany podczas zatwierdzonej nieobecności
+        i usuwany po jej zakończeniu. Wymaga płatnego Slacka oraz autoryzowanego tokenu administratora.
+      weekly_digest_day: Dzień wysyłki
+      weekly_digest_day_help: Dzień tygodnia, w którym wysyłane jest podsumowanie
+      weekly_digest_time: Godzina wysyłki
+      weekly_digest_time_help: Lokalna godzina wysyłki podsumowania (format 24-godzinny, HH:MM)
+      weekly_digest_time_invalid: Wprowadź poprawną godzinę w formacie 24-godzinnym HH:MM
+      weekly_digest_timezone: Strefa czasowa
+      weekly_digest_timezone_help: Strefa czasowa używana przy ustalaniu godziny wysyłki
+      organization_name: Nazwa organizacji
+      organization_name_help: Wyświetlana w stopkach wiadomości e-mail i zaproszeniach. Maks. 120 znaków.
+    day:
+      MON: Poniedziałek
+      TUE: Wtorek
+      WED: Środa
+      THU: Czwartek
+      FRI: Piątek
+      SAT: Sobota
+      SUN: Niedziela
+    action:
+      save: Zapisz zmiany
+    flash:
+      save_error: Nie udało się zapisać ustawień. Sprawdź uprawnienia do zapisu w katalogu ustawień.
+      saved: Ustawienia zostały zapisane!
+settings:
+  status:
+    label: Status
+    connected: Połączono
+    not_configured: Nieskonfigurowane
+    configured: Skonfigurowane
+    active: Aktywny
+    inactive: Nieaktywny
+    incomplete: Niepełna konfiguracja
+    needs_auth: Wymaga autoryzacji
+    disabled: Wyłączone
+    missing_vars: 'Brakujące zmienne:'
+  notifications:
+    title: Powiadomienia
+    env_hint: Powiadomienia konfiguruje się za pomocą zmiennych środowiskowych. Skontaktuj się z administratorem systemu,
+      aby je zmienić.
+    slack:
+      title: Przestrzeń robocza Slack
+      desc: Slack służy do wysyłania powiadomień o wnioskach i tygodniowych podsumowań do zespołu.
+      workspace: Połączenie z przestrzenią roboczą
+      signing_secret: Klucz podpisu (Signing Secret)
+    channels:
+      title: Kanały powiadomień
+      desc: Skonfiguruj kanały Slack, które otrzymują automatyczne powiadomienia.
+      approval: Powiadomienia o wnioskach do zatwierdzenia
+      weekly_digest: Podsumowanie tygodniowe
+  integrations:
+    title: Integracje
+    slack:
+      title: Slack
+      desc: Powiadomienia zespołu, zatwierdzanie wniosków, tygodniowe podsumowania i automatyczna synchronizacja statusu.
+    slack_notifications:
+      title: Powiadomienia
+    slack_status_sync:
+      title: Synchronizacja statusu
+      desc: Automatycznie ustawiaj i usuwaj statusy Slack podczas zatwierdzonej nieobecności. Wymaga płatnego planu Slack.
+    calendar:
+      title: Subskrypcja kalendarza (iCal)
+      desc: Użytkownicy mogą subskrybować nieobecności zespołu w wybranej aplikacji kalendarza za pomocą iCal.
+    date_nager:
+      title: API dni ustawowo wolnych
+      desc: Automatyczny import dni ustawowo wolnych według kraju z API Nager.Date.
+  account_security:
+    title: Konto i bezpieczeństwo
+    account_info:
+      title: Informacje o koncie
+      email: E-mail
+      role: Rola
+      member_since: Użytkownik od
+    change_password:
+      title: Zmień hasło
+      desc: Wybierz silne hasło zawierające co najmniej 8 znaków.
+    field:
+      current_password: Obecne hasło
+      new_password: Nowe hasło
+      confirm_password: Potwierdź nowe hasło
+    error:
+      passwords_must_match: Hasła muszą być identyczne.
+      current_password_invalid: Obecne hasło jest nieprawidłowe.
+    success:
+      password_changed: Hasło zostało zaktualizowane.
+    action:
+      update_password: Zaktualizuj hasło
+  connected_apps:
+    title: Połączone aplikacje
+    description: Aplikacje mające dostęp do Twojego konta Who's OOO.
+    connect:
+      title: Połącz asystenta AI
+      description: Who's OOO działa jako serwer MCP, dzięki czemu Claude Code lub Codex mogą sprawdzać Twoje saldo i składać
+        wnioski w Twoim imieniu. Wybierz klienta, uruchom polecenie w terminalu, zaloguj się i zezwól na dostęp.
+      claude_code:
+        title: Claude Code
+        hint: Następnie uruchom /mcp w Claude Code, wybierz whoisooo i zaloguj się.
+      codex:
+        title: Codex
+        hint: Codex od razu otwiera stronę logowania. Aby zalogować się ponownie, uruchom codex mcp login whoisooo.
+      copy: Kopiuj
+      copied: Skopiowano
+      other_clients: Inny klient MCP może połączyć się z %resource%, jeśli obsługuje dokumenty metadanych identyfikatora klienta.
+        W przeciwnym razie poproś administratora o jego zarejestrowanie.
+    field:
+      application: Aplikacja
+      publisher: Wydawca
+      permissions: Uprawnienia
+      connected: Połączono
+      actions: Operacje
+    static_client: Dodane przez administratora
+    scope:
+      leave_read: Wnioski urlopowe
+      leave_write: Zapisywanie wniosków urlopowych
+    action:
+      revoke: Cofnij dostęp
+    success:
+      revoked: Cofnięto dostęp aplikacji.
+    error:
+      not_found: Nie znaleziono połączenia.
+    empty:
+      title: Brak połączonych aplikacji.
+      description: Nie połączono jeszcze żadnej aplikacji.
+    unavailable: Połączone aplikacje są teraz niedostępne.
+    disabled: Administrator wyłączył połączone aplikacje.
+  two_factor:
+    info:
+      already_enabled: Uwierzytelnianie dwuskładnikowe jest już włączone na Twoim koncie.
+    setup:
+      title: Skonfiguruj uwierzytelnianie dwuskładnikowe
+      step1:
+        title: 'Krok 1: Zeskanuj kod QR'
+        desc: Zeskanuj kod QR aplikacją uwierzytelniającą (Google Authenticator, Authy, 1Password itp.).
+        qr_alt: Kod QR
+        manual_entry: 'Nie możesz zeskanować kodu? Wpisz ten klucz ręcznie:'
+        copy_key: Kopiuj
+        copied: Skopiowano!
+      step2:
+        title: 'Krok 2: Weryfikacja'
+        desc: Podaj obecne hasło i 6-cyfrowy kod z aplikacji uwierzytelniającej, aby potwierdzić konfigurację.
+      field:
+        current_password: Obecne hasło
+        verification_code: Kod weryfikacyjny
+      error:
+        invalid_code: Kod weryfikacyjny jest nieprawidłowy. Upewnij się, że zeskanowano właściwy kod QR, i spróbuj ponownie.
+        invalid_password: Obecne hasło jest nieprawidłowe.
+      action:
+        verify_and_enable: Zweryfikuj i włącz 2FA
+        cancel: Anuluj
+    recovery_codes:
+      title: Kody odzyskiwania
+      save_title: Zapisz kody odzyskiwania
+      save_desc: Kody umożliwiają dostęp do konta po utracie urządzenia uwierzytelniającego. Każdy kod można użyć tylko raz.
+      warning: Przechowuj kody w bezpiecznym miejscu. Nie będzie można ich ponownie wyświetlić.
+      manage_title: Kody odzyskiwania
+      manage_desc: Wygeneruj nowy zestaw kodów odzyskiwania. Potwierdź obecnym hasłem — dotychczasowe kody natychmiast przestaną
+        działać.
+      password_label: Obecne hasło
+      action:
+        done: Kody zostały zapisane
+    status:
+      title: Uwierzytelnianie dwuskładnikowe
+      enabled: Włączone
+      disabled: Wyłączone
+      desc_enabled: Twoje konto jest chronione uwierzytelnianiem dwuskładnikowym.
+      desc_disabled: Zwiększ bezpieczeństwo konta, wymagając przy logowaniu kodu z aplikacji uwierzytelniającej.
+      disabled_success: Uwierzytelnianie dwuskładnikowe zostało wyłączone.
+    action:
+      enable: Włącz 2FA
+      disable: Wyłącz 2FA
+      regenerate_codes: Wygeneruj nowe kody odzyskiwania
+    disable:
+      title: Wyłącz uwierzytelnianie dwuskładnikowe
+      desc: Podaj obecne hasło i kod z aplikacji uwierzytelniającej, aby wyłączyć 2FA.
+      field:
+        password: Obecne hasło
+        totp_code: Kod z aplikacji uwierzytelniającej
+      error:
+        invalid_password: Hasło jest nieprawidłowe.
+        invalid_code: Kod z aplikacji uwierzytelniającej jest nieprawidłowy.
+      action:
+        confirm_disable: Wyłącz 2FA
+        cancel: Anuluj
+    regenerate:
+      confirm: Czy na pewno? Wszystkie dotychczasowe kody odzyskiwania zostaną unieważnione.
+      confirm_title: Wygenerować nowe kody odzyskiwania?
+      confirm_body: Wszystkie dotychczasowe kody odzyskiwania zostaną natychmiast unieważnione. Zapisane lub wydrukowane kody
+        przestaną działać. Przygotuj się do zapisania nowych.
+      confirm_action: Wygeneruj nowe kody
+      cancel: Anuluj
+  appearance:
+    title: Wygląd
+    theme:
+      title: Motyw
+      desc: Dostosuj wygląd aplikacji. Wybierz odpowiadający Ci motyw.
+      light: Jasny
+      dark: Ciemny
+      auto: Systemowy
+    palette:
+      title: Paleta kolorów
+      desc: Wybierz paletę kolorów interfejsu. Zmienia ona kolory akcentów w całej aplikacji.
+      teal: Ciepły turkus
+      sage: Szałwiowa zieleń
+      sunset: Ciepły zachód słońca
+      lavender: Delikatna lawenda
+    field:
+      theme: Motyw
+      palette: Paleta kolorów
+    success:
+      saved: Ustawienia wyglądu zostały zapisane.
+    action:
+      save: Zapisz zmiany
+subdivision:
+  DE-BW: Badenia-Wirtembergia
+  DE-BY: Bawaria
+  DE-BE: Berlin
+  DE-BB: Brandenburgia
+  DE-HB: Brema
+  DE-HH: Hamburg
+  DE-HE: Hesja
+  DE-MV: Meklemburgia-Pomorze Przednie
+  DE-NI: Dolna Saksonia
+  DE-NW: Nadrenia Północna-Westfalia
+  DE-RP: Nadrenia-Palatynat
+  DE-SL: Saara
+  DE-SN: Saksonia
+  DE-ST: Saksonia-Anhalt
+  DE-SH: Szlezwik-Holsztyn
+  DE-TH: Turyngia
+  CH-AG: Aargau
+  CH-AR: Appenzell Ausserrhoden
+  CH-AI: Appenzell Innerrhoden
+  CH-BL: Bazylea-Okręg
+  CH-BS: Bazylea-Miasto
+  CH-BE: Berno
+  CH-FR: Fryburg
+  CH-GE: Genewa
+  CH-GL: Glarus
+  CH-GR: Gryzonia
+  CH-JU: Jura
+  CH-LU: Lucerna
+  CH-NE: Neuchâtel
+  CH-NW: Nidwalden
+  CH-OW: Obwalden
+  CH-SG: St. Gallen
+  CH-SH: Szafuza
+  CH-SZ: Schwyz
+  CH-SO: Solura
+  CH-TG: Turgowia
+  CH-TI: Ticino
+  CH-UR: Uri
+  CH-VD: Vaud
+  CH-VS: Valais
+  CH-ZG: Zug
+  CH-ZH: Zurych
+  ES-AN: Andaluzja
+  ES-AR: Aragonia
+  ES-AS: Asturia
+  ES-CB: Kantabria
+  ES-CL: Kastylia i León
+  ES-CM: Kastylia-La Mancha
+  ES-CT: Katalonia
+  ES-CE: Ceuta
+  ES-EX: Estremadura
+  ES-GA: Galicja
+  ES-IB: Baleary
+  ES-CN: Wyspy Kanaryjskie
+  ES-RI: La Rioja
+  ES-MD: Madryt
+  ES-ML: Melilla
+  ES-MC: Murcja
+  ES-NC: Nawarra
+  ES-PV: Kraj Basków
+  ES-VC: Walencja
+  GB-ENG: Anglia
+  GB-NIR: Irlandia Północna
+  GB-SCT: Szkocja
+  GB-WLS: Walia
+  IT-32: Trydent-Górna Adyga
+two_factor_auth:
+  page_title: Who's OOO | Weryfikacja tożsamości
+  title: Uwierzytelnianie dwuskładnikowe
+  desc: Wprowadź 6-cyfrowy kod z aplikacji uwierzytelniającej.
+  field:
+    code: Kod uwierzytelniający
+  error:
+    invalid_code: Wprowadzony kod jest nieprawidłowy lub wygasł. Spróbuj ponownie.
+    too_many_attempts: Zbyt wiele prób. Spróbuj ponownie później.
+  action:
+    verify: Zweryfikuj
+    use_recovery_code: Użyj kodu odzyskiwania
+    cancel_login: Anuluj i wróć do logowania
+error:
+  invalid_csrf_token: Nieprawidłowy token CSRF.
+csrf:
+  invalid: Nieprawidłowy token CSRF.
+slack_status_sync:
+  page:
+    title: Automatyczna synchronizacja statusu Slack
+  card:
+    title: Automatyczna synchronizacja statusu Slack
+    desc: Automatycznie ustawiaj status Slack pracownika (tekst i emoji) w dniu rozpoczęcia zatwierdzonej nieobecności i usuwaj
+      go dzień po jej zakończeniu. Wymaga płatnego Slacka.
+  authorized_by: Autoryzowany użytkownik Slack
+  connected_at: Data połączenia
+  action:
+    authorize: Autoryzuj synchronizację statusu
+    revoke: Cofnij autoryzację
+  oauth:
+    connected: Automatyczna synchronizacja statusu Slack jest aktywna.
+    revoked: Automatyczna synchronizacja statusu Slack została wyłączona.
+    invalid_state: Parametr stanu OAuth Slack jest niezgodny. Spróbuj ponownie.
+    failed: 'Autoryzacja Slack nie powiodła się: %reason%'
+whats_new:
+  title: Co nowego
+  section:
+    blog: Z bloga
+    changelog: Aktualizacje produktu
+    announcements: Ogłoszenia
+  empty: Na razie brak nowości. Zajrzyj ponownie później.
+  new_badge: Nowość
+  read_more: Czytaj więcej
+  published_on: 'Opublikowano: %date%'
+organization_chart:
+  title: Struktura organizacyjna
+  empty: Nie ma jeszcze użytkowników do wyświetlenia.
+  toggle: Pokaż lub ukryj podwładnych
+  collapse: Zwiń
+  expand_all: Rozwiń wszystko
+  first_level: Tylko pierwszy poziom
+  role:
+    admin: Administrator
+    manager: Przełożony
+    user: Pracownik
+balance_history:
+  title: Historia salda
+  subtitle: Historia zmian Twojego salda urlopu, od najnowszej.
+  admin_subtitle: Historia zmian salda urlopu pracownika, od najnowszej.
+  empty: Nie ma jeszcze wpisów. Pojawią się po złożeniu wniosku lub zmianie salda.
+  period: Rok urlopowy
+  attribution_note: Każdy wpis zalicza się do roku urlopowego, w którym został zarejestrowany, niekoniecznie do roku wystąpienia
+    nieobecności.
+  period.open: (bieżący)
+  pagination:
+    label: Strony historii salda
+    previous: Nowsze wpisy
+    next: Starsze wpisy
+  statement:
+    opened: Saldo początkowe
+    granted: Przyznane
+    used: Wykorzystane
+    restored: Zwrócone
+    adjusted: Skorygowane
+    current: Aktualne saldo
+  table:
+    date: Data
+    description: Opis
+    source: Źródło
+    actor: Wykonawca
+    transition: Przed → Po
+    change: Zmiana
+    balance_after: Saldo po zmianie
+  actor:
+    system: Systemowy
+  source:
+    app: Aplikacja
+    mcp: Asystent AI (MCP)
+    slack: Slack
+    scheduler: Harmonogram
+    migration: Migracja
+  type:
+    opening_balance: Saldo początkowe
+    accrual: Przyznano roczny wymiar urlopu
+    usage: Zarezerwowano urlop
+    restoration: Zwrócono dni
+    manual_adjustment: Ręczna korekta
+Approve: Zatwierdź
+Reject: Odrzuć
+Withdraw: Wycofaj
+Person: Osoba
+Type of the absence: Rodzaj nieobecności
+From: Od
+To: Do
+Request absence: Zgłoś nieobecność
+Details: Szczegóły
+What type of absence: Rodzaj nieobecności
+When: Termin nieobecności
+Profile: Profil
+Employee of record: Dane zatrudnienia
+Absence Balance: Saldo urlopu
+Contract Details: Szczegóły umowy
+Status: Status
+Security: Bezpieczeństwo
+The direct manager of this employee.: Bezpośredni przełożony pracownika.
+Have the employee enabled work anniversaries celebrations.: Czy pracownik włączył powiadomienia o rocznicy rozpoczęcia pracy.
+Admin: Administrator
+Administrator: Administrator
+Manager: Przełożony
+User: Użytkownik
+Pending: Oczekujący
+Approved: Zatwierdzony
+Rejected: Odrzucony
+Cancelled: Anulowany
+Withdrawn: Wycofany
+pending: Oczekujący
+approved: Zatwierdzony
+rejected: Odrzucony
+cancelled: Anulowany
+withdrawn: Wycofany
+Email: E-mail
+First name: Imię
+Last name: Nazwisko
+Birth date: Data urodzenia
+Profile image url: Zdjęcie profilowe
+Annual leave allowance: Roczny wymiar urlopu
+Current leave balance: Aktualne saldo urlopu
+Absence balance reset day: Data odnowienia salda
+Contract started at: Data rozpoczęcia umowy
+Has celebrate work anniversary: Świętowanie rocznic rozpoczęcia pracy
+Working days: Dni robocze
+Plain password: Hasło
+Work days: Dni robocze
+Approved by: Zatwierdzający
+Created at: Data utworzenia
+Start date: Data rozpoczęcia
+End date: Data zakończenia
+Leave type: Rodzaj nieobecności
+Is active: Aktywny
+Roles: Role
+Comment: Komentarz
+Name: Nazwa
+Sort: Kolejność
+Affects balance: Wpływa na saldo
+Requires approval: Wymaga zatwierdzenia
+Background color: Kolor tła
+Border color: Kolor obramowania
+Text color: Kolor tekstu
+Color: Kolor
+Icon: Ikona
+'Yes': Tak
+'No': Nie
+Add: Dodaj
+Edit: Edytuj
+Delete: Usuń
+Save: Zapisz
+Cancel: Anuluj
+Monday: Poniedziałek
+Tuesday: Wtorek
+Wednesday: Środa
+Thursday: Czwartek
+Friday: Piątek
+Saturday: Sobota
+Sunday: Niedziela
+Year: Rok
+Country: Kraj
+Holiday calendar: Kalendarz świąt
+Type Of The Absence: Rodzaj nieobecności
+Request Absence: Zgłoś nieobecność
+What Type Of Absence: Rodzaj nieobecności
+Employee Of Record: Dane zatrudnienia
+The Direct Manager Of This Employee.: Bezpośredni przełożony pracownika.
+First Name: Imię
+Last Name: Nazwisko
+Birth Date: Data urodzenia
+Profile Image Url: Zdjęcie profilowe
+Annual Leave Allowance: Roczny wymiar urlopu
+Current Leave Balance: Aktualne saldo urlopu
+Absence Balance Reset Day: Data odnowienia salda
+Contract Started At: Data rozpoczęcia umowy
+Has Celebrate Work Anniversary: Świętowanie rocznic rozpoczęcia pracy
+Working Days: Dni robocze
+Plain Password: Hasło
+Work Days: Dni robocze
+Approved By: Zatwierdzający
+Created At: Data utworzenia
+Start Date: Data rozpoczęcia
+End Date: Data zakończenia
+Leave Type: Rodzaj nieobecności
+Is Active: Aktywny
+Affects Balance: Wpływa na saldo
+Requires Approval: Wymaga zatwierdzenia
+Background Color: Kolor tła
+Border Color: Kolor obramowania
+Text Color: Kolor tekstu
+Holiday Calendar: Kalendarz świąt

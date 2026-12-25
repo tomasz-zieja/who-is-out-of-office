@@ -1,0 +1,268 @@
+# Nieoficjalne polskie tłumaczenie Who's OOO.
+flash:
+  crud: null
+email:
+  base:
+    title: Who's OOO
+    preheader: Who's OOO – zarządzanie urlopami
+    powered_by: Obsługiwane przez %brand%
+    rights: Wszelkie prawa zastrzeżone.
+  common:
+    leave_type: Rodzaj nieobecności
+    duration: Czas trwania
+    duration_value: 'Liczba dni: %count%'
+    date_range: Zakres dat
+    status: Status
+    default_leave_type: Nieobecność
+  password_reset:
+    subject: Zresetuj hasło
+    preheader: Kliknij poniższy link, aby zresetować hasło
+    title: Zresetuj hasło
+    body: Otrzymaliśmy prośbę o zresetowanie hasła. Kliknij poniższy przycisk, aby ustawić nowe.
+    button: Zresetuj hasło
+    link_fallback: 'Jeśli przycisk nie działa, skopiuj ten link i wklej go w przeglądarce:'
+    expiry_note: Link wygaśnie za godzinę.
+    footer: Jeśli nie proszono o reset hasła, możesz zignorować tę wiadomość. Hasło pozostanie bez zmian.
+  invitation:
+    subject: Zaproszenie do Who's OOO
+    preheader: '%inviter_name% zaprasza Cię do Who''s OOO'
+    heading: Witaj w Who's OOO
+    intro: '%inviter_name% zaprasza Cię do systemu urlopowego organizacji %company%.'
+    role_label: Twoja rola
+    role_default: Członek zespołu
+    organization_label: Organizacja
+    organization_default: Twoja organizacja
+    default_inviter: Twój współpracownik
+    description: Who's OOO to proste narzędzie do zarządzania nieobecnościami, składania wniosków i sprawdzania dostępności
+      zespołu.
+    button: Zaakceptuj zaproszenie
+  leave_request:
+    pending_approval:
+      subject: 'Nowy wniosek urlopowy: %name%'
+      preheader: '%name% — nowy wniosek urlopowy na termin %date%'
+      heading: Wniosek oczekuje na zatwierdzenie
+      intro: Wniosek jednego z członków zespołu oczekuje na Twoją decyzję.
+      employee_label: Pracownik
+      reason_label: Powód
+      action: Sprawdź szczegóły wniosku i podejmij decyzję na pulpicie Who's OOO.
+      button: Sprawdź wniosek
+    approved:
+      subject: Wniosek urlopowy zatwierdzony
+      preheader: Twój wniosek urlopowy na termin %date% został zatwierdzony!
+      heading: ✓ Wniosek zatwierdzony
+      greeting: Cześć %name%,
+      body: 'Twój wniosek został zatwierdzony. Osoba zatwierdzająca: %approved_by%. Nieobecność została potwierdzona.'
+      status: Zatwierdzony
+      approved_by_label: Zatwierdzający
+      auto_approved: Zatwierdzono automatycznie
+      remaining_balance_label: Pozostałe saldo
+      info: Zespół otrzymał informację o Twojej nieobecności. Przed wyjazdem ustaw status nieobecności i przekaż niezbędne
+        obowiązki.
+      button: Zobacz w kalendarzu
+    rejected:
+      subject: Wniosek urlopowy odrzucony
+      preheader: Twój wniosek został odrzucony i wymaga reakcji
+      heading: Wniosek odrzucony
+      greeting: Cześć %name%,
+      body: 'Twój wniosek został odrzucony. Osoba odrzucająca: %rejected_by%. Ustal z przełożonym inny termin.'
+      default_rejected_by: Twój przełożony
+      status: Odrzucony
+      declined_by_label: Osoba odrzucająca
+      info: Sprawdź dostępne terminy w kalendarzu zespołu lub uzgodnij inny termin z osobą odrzucającą (%rejected_by%).
+      button: Przejdź do pulpitu
+    withdrawn:
+      subject: 'Wniosek urlopowy wycofany: %name%'
+      preheader: '%name% — wycofano wniosek urlopowy'
+      heading: Wniosek wycofany
+      intro: '%name% — wniosek urlopowy został wycofany. Nie są wymagane dalsze działania.'
+      status: Wycofany
+      withdrawn_by_label: Osoba wycofująca
+      button: Zobacz pulpit
+welcome:
+  page_title: Who's OOO | Otwartoźródłowy system urlopowy
+  tagline: Prosty system zarządzania urlopami dla zespołów, dostępny z otwartym kodem źródłowym.
+  cta_signin: Zaloguj się na konto
+  cta_dashboard: Przejdź do pulpitu
+  cta_github: Zobacz na GitHubie
+  feature_calendar: Kalendarz zespołu
+  feature_approvals: Zatwierdzanie jednym kliknięciem
+  feature_integrations: Slack i iCal
+  feature_dark_mode: Tryb ciemny
+  feature_mobile: Dostosowany do urządzeń mobilnych
+  feature_selfhosted: Na własnym serwerze
+  supported_by: Wspierane przez
+  supported_by_subtitle: używane w fortrabbit
+  footer_website: Strona projektu
+  footer_github: GitHub
+  footer_docs: Dokumentacja
+  footer_version: Who's OOO | Otwartoźródłowy system urlopowy
+login:
+  page_title: Who's OOO | Logowanie
+  forgot_password: Nie pamiętasz hasła?
+  username_placeholder: ty@firma.pl
+password_reset:
+  request:
+    page_title: Nie pamiętasz hasła? – Who's OOO
+    heading: Nie pamiętasz hasła?
+    description: Wpisz adres e-mail, a wyślemy Ci link do zresetowania hasła.
+    email_label: Adres e-mail
+    submit: Wyślij link do resetowania hasła
+    success: Jeśli istnieje konto z tym adresem e-mail, wysłaliśmy link do zresetowania hasła.
+    back_to_login: Wróć do logowania
+  new_password: Nowe hasło
+  confirm_password: Potwierdź nowe hasło
+  reset:
+    page_title: Resetowanie hasła – Who's OOO
+    heading: Zresetuj hasło
+    description: Wprowadź poniżej nowe hasło.
+    submit: Zresetuj hasło
+    success: Hasło zostało zresetowane. Zaloguj się.
+    error: Link do resetowania hasła jest nieprawidłowy lub wygasł. Poproś o nowy link.
+  error:
+    passwords_must_match: Hasła muszą być identyczne.
+invitation:
+  page_title: Dokończ tworzenie konta – Who's OOO
+  title: Dokończ tworzenie konta
+  subtitle: Skonfiguruj profil, aby zacząć korzystać z aplikacji.
+  submit: Utwórz konto
+  invalid_link: Link do zaproszenia został już użyty lub jest nieważny. Zaloguj się albo zresetuj hasło, jeśli go nie pamiętasz.
+  flash:
+    activated: Konto zostało aktywowane. Zaloguj się.
+  field:
+    first_name: Imię
+    last_name: Nazwisko
+    birth_date: Data urodzenia
+    birth_date_help: Jeśli podasz datę urodzenia, bot Who's OOO wyśle współpracownikom na Slacku przypomnienie przed Twoimi
+      urodzinami.
+    birth_date_help_without_slack: Jeśli podasz datę urodzenia, dzień i miesiąc Twoich urodzin pojawią się w sekcji „Okazje
+      do świętowania” na pulpicie wszystkich użytkowników przed tą datą.
+    password: Hasło
+    password_repeat: Powtórz hasło
+ical:
+  holiday_description: 'Dzień ustawowo wolny: %name%'
+error:
+  account_not_active: Twoje konto nie jest aktywne.
+  go_back: Wróć
+  go_to_dashboard: Przejdź do pulpitu
+  403:
+    page_title: Odmowa dostępu – Who's OOO
+    title: Odmowa dostępu
+    description: Nie masz uprawnień do wyświetlenia tej strony. Jeśli uważasz, że to błąd, skontaktuj się z administratorem.
+  404:
+    page_title: Nie znaleziono strony – Who's OOO
+    title: Nie znaleziono strony
+    description: Szukana strona nie istnieje lub została przeniesiona.
+  generic:
+    page_title: Błąd – Who's OOO
+    code: Ups
+    title: Coś poszło nie tak
+    description: Wystąpił nieoczekiwany błąd. Spróbuj ponownie później lub wróć do pulpitu.
+Approve: Zatwierdź
+Reject: Odrzuć
+Withdraw: Wycofaj
+Person: Osoba
+Type of the absence: Rodzaj nieobecności
+From: Od
+To: Do
+Request absence: Zgłoś nieobecność
+Details: Szczegóły
+What type of absence: Rodzaj nieobecności
+When: Termin nieobecności
+Profile: Profil
+Employee of record: Dane zatrudnienia
+Absence Balance: Saldo urlopu
+Contract Details: Szczegóły umowy
+Status: Status
+Security: Bezpieczeństwo
+The direct manager of this employee.: Bezpośredni przełożony pracownika.
+Have the employee enabled work anniversaries celebrations.: Czy pracownik włączył powiadomienia o rocznicy rozpoczęcia pracy.
+Admin: Administrator
+Administrator: Administrator
+Manager: Przełożony
+User: Użytkownik
+Pending: Oczekujący
+Approved: Zatwierdzony
+Rejected: Odrzucony
+Cancelled: Anulowany
+Withdrawn: Wycofany
+pending: Oczekujący
+approved: Zatwierdzony
+rejected: Odrzucony
+cancelled: Anulowany
+withdrawn: Wycofany
+Email: E-mail
+First name: Imię
+Last name: Nazwisko
+Birth date: Data urodzenia
+Profile image url: Zdjęcie profilowe
+Annual leave allowance: Roczny wymiar urlopu
+Current leave balance: Aktualne saldo urlopu
+Absence balance reset day: Data odnowienia salda
+Contract started at: Data rozpoczęcia umowy
+Has celebrate work anniversary: Świętowanie rocznic rozpoczęcia pracy
+Working days: Dni robocze
+Plain password: Hasło
+Work days: Dni robocze
+Approved by: Zatwierdzający
+Created at: Data utworzenia
+Start date: Data rozpoczęcia
+End date: Data zakończenia
+Leave type: Rodzaj nieobecności
+Is active: Aktywny
+Roles: Role
+Comment: Komentarz
+Name: Nazwa
+Sort: Kolejność
+Affects balance: Wpływa na saldo
+Requires approval: Wymaga zatwierdzenia
+Background color: Kolor tła
+Border color: Kolor obramowania
+Text color: Kolor tekstu
+Color: Kolor
+Icon: Ikona
+'Yes': Tak
+'No': Nie
+Add: Dodaj
+Edit: Edytuj
+Delete: Usuń
+Save: Zapisz
+Cancel: Anuluj
+Monday: Poniedziałek
+Tuesday: Wtorek
+Wednesday: Środa
+Thursday: Czwartek
+Friday: Piątek
+Saturday: Sobota
+Sunday: Niedziela
+Year: Rok
+Country: Kraj
+Holiday calendar: Kalendarz świąt
+Type Of The Absence: Rodzaj nieobecności
+Request Absence: Zgłoś nieobecność
+What Type Of Absence: Rodzaj nieobecności
+Employee Of Record: Dane zatrudnienia
+The Direct Manager Of This Employee.: Bezpośredni przełożony pracownika.
+First Name: Imię
+Last Name: Nazwisko
+Birth Date: Data urodzenia
+Profile Image Url: Zdjęcie profilowe
+Annual Leave Allowance: Roczny wymiar urlopu
+Current Leave Balance: Aktualne saldo urlopu
+Absence Balance Reset Day: Data odnowienia salda
+Contract Started At: Data rozpoczęcia umowy
+Has Celebrate Work Anniversary: Świętowanie rocznic rozpoczęcia pracy
+Working Days: Dni robocze
+Plain Password: Hasło
+Work Days: Dni robocze
+Approved By: Zatwierdzający
+Created At: Data utworzenia
+Start Date: Data rozpoczęcia
+End Date: Data zakończenia
+Leave Type: Rodzaj nieobecności
+Is Active: Aktywny
+Affects Balance: Wpływa na saldo
+Requires Approval: Wymaga zatwierdzenia
+Background Color: Kolor tła
+Border Color: Kolor obramowania
+Text Color: Kolor tekstu
+Holiday Calendar: Kalendarz świąt
