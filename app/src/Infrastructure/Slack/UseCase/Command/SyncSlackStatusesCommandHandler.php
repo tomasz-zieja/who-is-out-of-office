@@ -8,6 +8,7 @@ use App\Infrastructure\Slack\DTO\SlackHolidayStatusCandidateDTO;
 use App\Infrastructure\Slack\DTO\SlackHolidayStatusDTO;
 use App\Infrastructure\Slack\Repository\SlackHolidayStatusRepositoryInterface;
 use App\Infrastructure\Slack\Service\HolidayStatusTextBuilder;
+use App\Infrastructure\Slack\Service\SlackMessageTranslator;
 use App\Shared\DTO\LeaveRequest\LeaveRequestTypeDTO;
 use App\Shared\Facade\AppSettingsFacadeInterface;
 use App\Shared\Facade\LeaveRequestFacadeInterface;
@@ -26,6 +27,7 @@ class SyncSlackStatusesCommandHandler
         private readonly SlackHolidayStatusRepositoryInterface $holidayStatusRepository,
         private readonly HolidayStatusTextBuilder $holidayStatusTextBuilder,
         private readonly ClockInterface $clock,
+        private readonly SlackMessageTranslator $messages,
     ) {
     }
 
@@ -69,7 +71,7 @@ class SyncSlackStatusesCommandHandler
     {
         foreach ($this->leaveRequestFacade->findApprovedActiveNotSynced() as $leaveRequest) {
             try {
-                $text = sprintf('%s until %s', $leaveRequest->leaveType->name, $leaveRequest->endDate->format('M j'));
+                $text = sprintf($this->messages->trans('sync.leave_status'), $leaveRequest->leaveType->name, $leaveRequest->endDate->format($this->messages->trans('date.status')));
                 $emoji = $leaveRequest->leaveType->slackStatusEmoji ?? LeaveRequestTypeDTO::DEFAULT_SLACK_STATUS_EMOJI;
                 $success = $this->setHandler->handle($leaveRequest->user, $text, $emoji, $leaveRequest->endDate);
                 if ($success) {
