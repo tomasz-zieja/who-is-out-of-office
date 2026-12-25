@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Infrastructure\Slack\UseCase\Command;
 
 use App\Infrastructure\Slack\Repository\LeaveRequestSlackNotificationRepositoryInterface;
+use App\Infrastructure\Slack\Service\SlackMessageTranslator;
 use App\Shared\DTO\LeaveRequest\LeaveRequestDTO;
 use Symfony\Component\Notifier\Bridge\Slack\UpdateMessageSlackOptions;
 use Symfony\Component\Notifier\ChatterInterface;
@@ -17,6 +18,7 @@ class UpdateAutoApprovedSlackNotificationCommandHandler
         private readonly LeaveRequestSlackNotificationRepositoryInterface $slackNotificationRepository,
         private readonly ChatterInterface $chatter,
         private readonly UrlGeneratorInterface $urlGenerator,
+        private readonly SlackMessageTranslator $messages,
     ) {
     }
 
@@ -29,11 +31,11 @@ class UpdateAutoApprovedSlackNotificationCommandHandler
         }
 
         $messageText = sprintf(
-            'Already auto approved - %s %s (%s - %s). <%s|Details>',
+            $this->messages->trans('request.confirmation.auto_approved_link'),
             $leaveRequestDTO->user->firstName,
             $leaveRequestDTO->user->lastName,
-            $leaveRequestDTO->startDate->format('M d, Y'),
-            $leaveRequestDTO->endDate->format('M d, Y'),
+            $leaveRequestDTO->startDate->format($this->messages->trans('date.full')),
+            $leaveRequestDTO->endDate->format($this->messages->trans('date.full')),
             $this->urlGenerator->generate(
                 'app_dashboard_app_leave_request_detail',
                 ['entityId' => $leaveRequestDTO->id->toString()],
