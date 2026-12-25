@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Slack\UseCase\Command;
 
+use App\Infrastructure\Slack\Service\SlackMessageTranslator;
 use App\Infrastructure\Slack\Service\UsersEventsProvider;
 use App\Shared\DTO\Holiday\UserPublicHolidaysDTO;
 use App\Shared\DTO\LeaveRequest\LeaveRequestDTO;
@@ -19,8 +20,6 @@ use Symfony\Contracts\Translation\TranslatorInterface;
 
 class WeeklyDigestNotificationCommandHandler
 {
-    private const string SUBJECT_MESSAGE = 'Absences Weekly Digest';
-
     public function __construct(
         #[Autowire(env: 'SLACK_AR_HR_DIGEST_CHANNEL_ID')]
         private readonly string $dailyDigestChannelId,
@@ -29,6 +28,7 @@ class WeeklyDigestNotificationCommandHandler
         private readonly UsersEventsProvider $usersEventsProvider,
         private readonly AppSettingsFacadeInterface $appSettingsFacade,
         private readonly TranslatorInterface $translator,
+        private readonly SlackMessageTranslator $messages,
     ) {
     }
 
@@ -70,7 +70,7 @@ class WeeklyDigestNotificationCommandHandler
             ],
         ]);
 
-        $this->chatter->send(new ChatMessage(self::SUBJECT_MESSAGE)->options($options));
+        $this->chatter->send(new ChatMessage($this->messages->trans('digest.subject'))->options($options));
     }
 
     /**
@@ -103,11 +103,11 @@ class WeeklyDigestNotificationCommandHandler
 
                 if ($event instanceof LeaveRequestDTO) {
 
-                    $startDate = $event->startDate->format('F d');
-                    $endDate = $event->endDate->format('F d');
+                    $startDate = $event->startDate->format($this->messages->trans('date.short'));
+                    $endDate = $event->endDate->format($this->messages->trans('date.short'));
 
                     $datesPart = $startDate !== $endDate
-                        ? sprintf('%s - %s', $startDate, $endDate)
+                        ? sprintf($this->messages->trans('digest.dates'), $startDate, $endDate)
                         : $startDate;
 
                     $text .= sprintf(
@@ -123,8 +123,8 @@ class WeeklyDigestNotificationCommandHandler
                         $regionSuffix = $this->resolveRegionSuffix($holiday->isGlobal, $event->user->subdivisionCode);
 
                         $text .= sprintf(
-                            "    ‣ Public holiday: _%s (%s)_ %s%s\n",
-                            $holiday->date->format('F d'),
+                            $this->messages->trans('digest.public_holiday'),
+                            $holiday->date->format($this->messages->trans('date.short')),
                             $holiday->description,
                             EmojisProvider::getFlagEmojiCode($holiday->countryCode),
                             $regionSuffix,
@@ -138,7 +138,7 @@ class WeeklyDigestNotificationCommandHandler
 
         return [
             ['type' => 'divider'],
-            ['type' => 'section', 'text' => ['type' => 'mrkdwn', 'text' => '📆 | *Who is out this week? *']],
+            ['type' => 'section', 'text' => ['type' => 'mrkdwn', 'text' => $this->messages->trans('digest.who_is_out')]],
             ['type' => 'section', 'text' => ['type' => 'mrkdwn', 'text' => $text]],
         ];
     }
@@ -161,13 +161,13 @@ class WeeklyDigestNotificationCommandHandler
                 "    ‣ *%s %s* - %s\n",
                 $userDTO->firstName,
                 $userDTO->lastName,
-                $userDTO->birthDate?->format('F d') ?? '',
+                $userDTO->birthDate?->format($this->messages->trans('date.short')) ?? '',
             );
         }
 
         return [
             ['type' => 'divider'],
-            ['type' => 'section', 'text' => ['type' => 'mrkdwn', 'text' => "🍰 | *Birthdays*\n\n".$text]],
+            ['type' => 'section', 'text' => ['type' => 'mrkdwn', 'text' => $this->messages->trans('digest.birthdays').$text]],
         ];
     }
 
@@ -188,13 +188,13 @@ class WeeklyDigestNotificationCommandHandler
             $startYear = (int) $userDTO->contractStartedAt->format('Y');
             $years = $currentYear - $startYear;
 
-            $yearText = $years ? sprintf(' (%d %s)', $years, 1 === $years ? 'year' : 'years') : '';
+            $yearText = $years ? sprintf(' (%d %s)', $years, 1 === $years ? $this->messages->trans('digest.anniversary_year.one') : $this->messages->trans('digest.anniversary_year.other')) : '';
 
             $text .= sprintf(
                 "    ‣ *%s %s* - %s%s\n",
                 $userDTO->firstName,
                 $userDTO->lastName,
-                $userDTO->contractStartedAt->format('F d'),
+                $userDTO->contractStartedAt->format($this->messages->trans('date.short')),
                 $yearText,
             );
         }
@@ -205,7 +205,7 @@ class WeeklyDigestNotificationCommandHandler
 
         return [
             ['type' => 'divider'],
-            ['type' => 'section', 'text' => ['type' => 'mrkdwn', 'text' => "🎉 | *Work Anniversaries*\n\n".$text]],
+            ['type' => 'section', 'text' => ['type' => 'mrkdwn', 'text' => $this->messages->trans('digest.anniversaries').$text]],
         ];
     }
 
@@ -219,7 +219,7 @@ class WeeklyDigestNotificationCommandHandler
                 'type' => 'header',
                 'text' => [
                     'type' => 'plain_text',
-                    'text' => '✨ Weekly digest',
+                    'text' => $this->messages->trans('digest.header'),
                     'emoji' => true,
                 ],
             ],
@@ -228,7 +228,7 @@ class WeeklyDigestNotificationCommandHandler
                 'elements' => [
                     'text' => [
                         'type' => 'mrkdwn',
-                        'text' => sprintf('*%s* | %s', new \DateTimeImmutable()->format('F d, Y'), 'HR Announcements'),
+                        'text' => sprintf('*%s* | %s', new \DateTimeImmutable()->format($this->messages->trans('date.header')), $this->messages->trans('digest.context')),
                     ],
                 ],
             ],
@@ -246,7 +246,7 @@ class WeeklyDigestNotificationCommandHandler
                 'elements' => [
                     'text' => [
                         'type' => 'mrkdwn',
-                        'text' => "🎉 *Good news!*\nNo one is out this week and there are no birthdays to celebrate.\nLet’s make it a great, productive week! 🚀",
+                        'text' => $this->messages->trans('digest.empty'),
                     ],
                 ],
             ],
@@ -266,7 +266,7 @@ class WeeklyDigestNotificationCommandHandler
             ],
         ]);
 
-        $this->chatter->send(new ChatMessage(self::SUBJECT_MESSAGE)->options($options));
+        $this->chatter->send(new ChatMessage($this->messages->trans('digest.subject'))->options($options));
     }
 
     private function resolveRegionSuffix(bool $isGlobal, ?string $subdivisionCode): string
