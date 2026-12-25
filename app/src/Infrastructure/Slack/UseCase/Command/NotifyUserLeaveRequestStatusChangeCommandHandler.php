@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Infrastructure\Slack\UseCase\Command;
 
+use App\Infrastructure\Slack\Service\SlackMessageTranslator;
 use App\Shared\DTO\LeaveRequest\LeaveRequestDTO;
 use Symfony\Component\Notifier\Bridge\Slack\SlackOptions;
 use Symfony\Component\Notifier\ChatterInterface;
@@ -15,6 +16,7 @@ class NotifyUserLeaveRequestStatusChangeCommandHandler
     public function __construct(
         private readonly ChatterInterface $chatter,
         private readonly UrlGeneratorInterface $urlGenerator,
+        private readonly SlackMessageTranslator $messages,
     ) {
     }
 
@@ -36,7 +38,7 @@ class NotifyUserLeaveRequestStatusChangeCommandHandler
                     'type' => 'header',
                     'text' => [
                         'type' => 'plain_text',
-                        'text' => 'Absence request status change',
+                        'text' => $this->messages->trans('request.update.header'),
                         'emoji' => true,
                     ],
                 ],
@@ -48,13 +50,13 @@ class NotifyUserLeaveRequestStatusChangeCommandHandler
                     'fields' => [
                         [
                             'type' => 'mrkdwn',
-                            'text' => sprintf('*Type:* %s', $leaveRequestDTO->leaveType->name),
+                            'text' => sprintf($this->messages->trans('common.type'), $leaveRequestDTO->leaveType->name),
                         ],
                         [
                             'type' => 'mrkdwn',
                             'text' => sprintf(
-                                '*Status:* %s',
-                                $leaveRequestDTO->status->name,
+                                $this->messages->trans('request.update.status'),
+                                $this->messages->trans('status.'.$leaveRequestDTO->status->value),
                             ),
                         ],
                     ],
@@ -65,9 +67,9 @@ class NotifyUserLeaveRequestStatusChangeCommandHandler
                         [
                             'type' => 'mrkdwn',
                             'text' => sprintf(
-                                '*When:* %s - %s',
-                                $leaveRequestDTO->startDate->format('M d, Y'),
-                                $leaveRequestDTO->endDate->format('M d, Y')
+                                $this->messages->trans('common.when'),
+                                $leaveRequestDTO->startDate->format($this->messages->trans('date.full')),
+                                $leaveRequestDTO->endDate->format($this->messages->trans('date.full'))
                             ),
                         ],
                         [
@@ -82,7 +84,7 @@ class NotifyUserLeaveRequestStatusChangeCommandHandler
                         [
                             'type' => 'mrkdwn',
                             'text' => sprintf(
-                                '<%s|View the absence request>',
+                                $this->messages->trans('request.update.view'),
                                 $this->urlGenerator->generate(
                                     'app_dashboard_app_leave_request_detail',
                                     ['entityId' => $leaveRequestDTO->id->toString()],
@@ -95,17 +97,17 @@ class NotifyUserLeaveRequestStatusChangeCommandHandler
             ],
         ]);
 
-        $this->chatter->send(new ChatMessage('Absence Request Update')->options($options));
+        $this->chatter->send(new ChatMessage($this->messages->trans('request.update.subject'))->options($options));
     }
 
     public function generateApprovedByText(LeaveRequestDTO $leaveRequestDTO): string
     {
         if (true === $leaveRequestDTO->isAutoApproved) {
-            return '*By:* auto approved';
+            return $this->messages->trans('request.update.auto_approved');
         }
 
         return $leaveRequestDTO->approvedBy ? sprintf(
-            '*By:* %s %s',
+            $this->messages->trans('request.update.by'),
             $leaveRequestDTO->approvedBy->firstName,
             $leaveRequestDTO->approvedBy->lastName,
         ) : '-';
