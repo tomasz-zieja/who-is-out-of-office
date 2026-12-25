@@ -6,6 +6,7 @@ use App\Infrastructure\Slack\Service\UsersEventsProvider;
 use App\Infrastructure\Slack\UseCase\Command\WeeklyDigestNotificationCommandHandler;
 use App\Shared\Facade\AppSettingsFacadeInterface;
 use App\Shared\Facade\UserFacadeInterface;
+use App\Tests\_fixtures\Infrastructure\Slack\SlackMessageTranslatorFixture;
 use App\Tests\_fixtures\Shared\DTO\Holiday\PublicHolidayDTOFixture;
 use App\Tests\_fixtures\Shared\DTO\Holiday\UserPublicHolidaysDTOFixture;
 use App\Tests\_fixtures\Shared\DTO\LeaveRequest\LeaveRequestDTOFixture;
@@ -40,6 +41,7 @@ beforeEach(function (): void {
         usersEventsProvider: $this->usersEventsProvider,
         appSettingsFacade: $this->appSettingsFacade,
         translator: $this->translator,
+        messages: SlackMessageTranslatorFixture::create(),
     );
 });
 
