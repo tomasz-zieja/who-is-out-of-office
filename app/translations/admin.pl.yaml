@@ -94,6 +94,27 @@ dashboard:
     showing: Wyświetlono %visible% z %total%
     see_all: Zobacz kalendarz
   week_strip:
+    day:
+      mon: "Pon"
+      tue: "Wt"
+      wed: "Śr"
+      thu: "Czw"
+      fri: "Pt"
+      sat: "Sob"
+      sun: "Nd"
+    date_range:
+      same_month:
+        start: "j"
+        separator: "–"
+        end: "j.m.Y"
+      same_year:
+        start: "d.m"
+        separator: " – "
+        end: "d.m.Y"
+      different_years:
+        start: "d.m.Y"
+        separator: " – "
+        end: "d.m.Y"
     title: W tym tygodniu
     out: nieobecni
     prev: Poprzedni tydzień
@@ -191,6 +212,34 @@ leave_request:
     max_consecutive_box: Wniosek nie może obejmować więcej niż <strong>%days%</strong> kolejnych dni roboczych.
     no_balance_box: 'Nie masz wystarczającego salda urlopu na ten wniosek.</br>Pozostała liczba dni urlopu: <strong>%remaining%</strong>.'
 calendar:
+  widget:
+    prev: "poprzedni"
+    next: "następny"
+    prev_year: "poprzedni rok"
+    next_year: "następny rok"
+    today: "dzisiaj"
+    year: "rok"
+    month: "miesiąc"
+    week: "tydzień"
+    day: "dzień"
+    list: "lista"
+    prev_hint: "Poprzedni okres"
+    next_hint: "Następny okres"
+    today_hint: "Dzisiaj"
+    week_short: "Tydz."
+    week_long: "Tydzień"
+    all_day: "cały dzień"
+    more: "więcej"
+    no_events: "Brak wydarzeń do wyświetlenia"
+    time_hint: "Godzina"
+    event_hint: "Wydarzenie"
+    view_hint: "Widok: $0"
+    nav_link_hint: "Przejdź do $0"
+    more_link_hint: "Pokaż dodatkowe wydarzenia: $0"
+  date_format:
+    full: "d.m.Y"
+    short: "d.m."
+  off_day: "⛔ Dzień wolny"
   page_title: Kalendarz zespołu
   subscribe: Subskrybuj
   subscription:

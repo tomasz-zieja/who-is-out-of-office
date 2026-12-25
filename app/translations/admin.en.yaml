@@ -100,6 +100,27 @@ dashboard:
         showing: 'Showing %visible% of %total%'
         see_all: 'View calendar'
     week_strip:
+        day:
+            mon: "Mon"
+            tue: "Tue"
+            wed: "Wed"
+            thu: "Thu"
+            fri: "Fri"
+            sat: "Sat"
+            sun: "Sun"
+        date_range:
+            same_month:
+                start: "M j"
+                separator: "–"
+                end: "j, Y"
+            same_year:
+                start: "M j"
+                separator: " – "
+                end: "M j, Y"
+            different_years:
+                start: "M j, Y"
+                separator: " – "
+                end: "M j, Y"
         title: This Week
         out: out
         prev: Previous week
@@ -199,6 +220,34 @@ leave_request:
         no_balance_box: "Oops! It looks like you don't have enough leave days to cover this request.</br>You currently have <strong>%remaining%</strong> days of leave balance remaining."
 
 calendar:
+    widget:
+        prev: "prev"
+        next: "next"
+        prev_year: "prev year"
+        next_year: "next year"
+        today: "today"
+        year: "year"
+        month: "month"
+        week: "week"
+        day: "day"
+        list: "list"
+        prev_hint: "Previous $0"
+        next_hint: "Next $0"
+        today_hint: "Today"
+        week_short: "W"
+        week_long: "Week"
+        all_day: "all-day"
+        more: "more"
+        no_events: "No events to display"
+        time_hint: "Time"
+        event_hint: "Event"
+        view_hint: "$0 view"
+        nav_link_hint: "Go to $0"
+        more_link_hint: "Show $0 more events"
+    date_format:
+        full: "M j, Y"
+        short: "M j"
+    off_day: "⛔ Off Day"
     page_title: Team Calendar
     subscribe: Subscribe
     subscription:

@@ -130,8 +130,8 @@ class CalendarSubscriber implements EventSubscriberInterface
                     'employeeName' => sprintf('%s %s', $dto->user->firstName, $dto->user->lastName),
                     'workDays' => $dto->workDays,
                     'comment' => $dto->comment,
-                    'startDate' => $dto->startDate->format('M j, Y'),
-                    'endDate' => $dto->endDate->format('M j, Y'),
+                    'startDate' => $dto->startDate->format($this->translator->trans('calendar.date_format.full', domain: 'admin')),
+                    'endDate' => $dto->endDate->format($this->translator->trans('calendar.date_format.full', domain: 'admin')),
                     'detailUrl' => $this->urlGenerator->generate('app_dashboard_app_leave_request_detail', [
                         'entityId' => $dto->id->toString(),
                     ]),
@@ -193,7 +193,7 @@ class CalendarSubscriber implements EventSubscriberInterface
                     'type' => 'birthday',
                     'userId' => $userDTO->id,
                     'employeeName' => sprintf('%s %s', $userDTO->firstName, $userDTO->lastName),
-                    'date' => $birthdayThisYear->format('M j'),
+                    'date' => $birthdayThisYear->format($this->translator->trans('calendar.date_format.short', domain: 'admin')),
                 ],
             ]);
 
@@ -216,7 +216,7 @@ class CalendarSubscriber implements EventSubscriberInterface
             $weekday = (int) $date->format('N');
 
             if (in_array($weekday, $nonWorkingDays)) {
-                $calendarEvent = new Event('⛔ Off Day', $date, allDay: true);
+                $calendarEvent = new Event($this->translator->trans('calendar.off_day', domain: 'admin'), $date, allDay: true);
                 $calendarEvent->setOptions([
                     'backgroundColor' => '#f0f0f0',
                     'borderColor' => '#d3d3d3',
@@ -249,7 +249,7 @@ class CalendarSubscriber implements EventSubscriberInterface
                 'extendedProps' => [
                     'type' => 'holiday',
                     'description' => $holidayDTO->description,
-                    'date' => $holidayDTO->date->format('M j, Y'),
+                    'date' => $holidayDTO->date->format($this->translator->trans('calendar.date_format.full', domain: 'admin')),
                     'isGlobal' => $holidayDTO->isGlobal,
                     'counties' => $this->translateCounties($holidayDTO->counties),
                 ],

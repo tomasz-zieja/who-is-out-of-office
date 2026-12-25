@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Module\Admin\Controller;
 
 use App\Infrastructure\Doctrine\Entity\HolidayCalendar;
+use App\Module\Admin\Service\CountryNameFormatter;
 use App\Shared\Enum\RoleEnum;
 use App\Shared\Facade\HolidayFacadeInterface;
 use EasyCorp\Bundle\EasyAdminBundle\Attribute\AdminRoute;
@@ -35,6 +36,7 @@ class HolidayCalendarCrudController extends AppAbstractCrudController
     public function __construct(
         private readonly HolidayFacadeInterface $holidayFacade,
         private readonly TranslatorInterface $translator,
+        private readonly CountryNameFormatter $countryNameFormatter,
     ) {
     }
 
@@ -93,7 +95,9 @@ class HolidayCalendarCrudController extends AppAbstractCrudController
     public function configureFields(string $pageName): iterable
     {
         yield TextField::new('countryCode')->setLabel('crud.holiday_calendar.field.country_code');
-        yield TextField::new('countryName')->setLabel('crud.holiday_calendar.field.country_name');
+        yield TextField::new('countryName')
+            ->setLabel('crud.holiday_calendar.field.country_name')
+            ->formatValue(fn (string $value, HolidayCalendar $calendar): string => $this->countryNameFormatter->format($calendar->countryCode, $value));
         yield BooleanField::new('isActive')
             ->setLabel('crud.holiday_calendar.field.is_active')
             ->renderAsSwitch(false);
@@ -121,7 +125,7 @@ class HolidayCalendarCrudController extends AppAbstractCrudController
         $this->holidayFacade->toggleCalendarActive($calendar->id->toString(), $newState);
 
         $flashKey = $newState ? 'crud.holiday_calendar.flash.activated' : 'crud.holiday_calendar.flash.deactivated';
-        $this->addFlash('success', $this->translator->trans($flashKey, ['%country%' => $calendar->countryName], 'admin'));
+        $this->addFlash('success', $this->translator->trans($flashKey, ['%country%' => $this->countryNameFormatter->format($calendar->countryCode, $calendar->countryName)], 'admin'));
 
         return $this->redirectToIndex();
     }
@@ -146,7 +150,7 @@ class HolidayCalendarCrudController extends AppAbstractCrudController
 
         $this->holidayFacade->syncCalendar($calendar->countryCode, $calendar->countryName, $year);
 
-        $this->addFlash('success', $this->translator->trans('crud.holiday_calendar.flash.synced', ['%country%' => $calendar->countryName, '%year%' => $year], 'admin'));
+        $this->addFlash('success', $this->translator->trans('crud.holiday_calendar.flash.synced', ['%country%' => $this->countryNameFormatter->format($calendar->countryCode, $calendar->countryName), '%year%' => $year], 'admin'));
 
         return $this->redirectToIndex();
     }

@@ -6,6 +6,7 @@ namespace App\Module\Admin\Controller;
 
 use App\Module\Admin\DTO\HolidayCalendarImportDTO;
 use App\Module\Admin\Form\HolidayCalendarImportFormType;
+use App\Module\Admin\Service\CountryNameFormatter;
 use App\Shared\Facade\DateNagerInterface;
 use App\Shared\Facade\HolidayFacadeInterface;
 use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
@@ -23,6 +24,7 @@ class HolidayCalendarImportController extends AbstractController
         private readonly DateNagerInterface $dateNager,
         private readonly HolidayFacadeInterface $holidayFacade,
         private readonly TranslatorInterface $translator,
+        private readonly CountryNameFormatter $countryNameFormatter,
     ) {
     }
 
@@ -47,7 +49,7 @@ class HolidayCalendarImportController extends AbstractController
 
             $this->holidayFacade->syncCalendar($countryCode, $countryName, $dto->year);
 
-            $this->addFlash('success', $this->translator->trans('crud.holiday_import.flash.success', ['%country%' => $countryName, '%year%' => $dto->year], 'admin'));
+            $this->addFlash('success', $this->translator->trans('crud.holiday_import.flash.success', ['%country%' => $this->countryNameFormatter->format($countryCode, $countryName), '%year%' => $dto->year], 'admin'));
 
             return $this->redirectToRoute('app_dashboard_app_settings_holidays_index');
         }
@@ -76,7 +78,7 @@ class HolidayCalendarImportController extends AbstractController
                 continue;
             }
 
-            $label = sprintf('%s (%s)', $country->name, $country->countryCode);
+            $label = sprintf('%s (%s)', $this->countryNameFormatter->format($country->countryCode, $country->name), $country->countryCode);
             $choices[$label] = sprintf('%s|%s', $country->countryCode, $country->name);
         }
 

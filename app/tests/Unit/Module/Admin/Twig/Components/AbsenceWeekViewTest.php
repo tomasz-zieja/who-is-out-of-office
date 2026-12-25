@@ -5,10 +5,17 @@ declare(strict_types=1);
 use App\Module\Admin\Twig\Components\AbsenceWeekView;
 use App\Shared\DTO\Dashboard\DailyAbsenceSummaryDTO;
 use App\Shared\Facade\LeaveRequestFacadeInterface;
+use Symfony\Component\Translation\Loader\YamlFileLoader;
+use Symfony\Component\Translation\Translator;
 
 beforeEach(function (): void {
     $this->leaveRequestFacade = mock(LeaveRequestFacadeInterface::class);
-    $this->component = new AbsenceWeekView($this->leaveRequestFacade);
+    $this->translator = new Translator('en');
+    $this->translator->addLoader('yaml', new YamlFileLoader());
+    foreach (['en', 'pl'] as $locale) {
+        $this->translator->addResource('yaml', dirname(__DIR__, 6).'/translations/admin.'.$locale.'.yaml', $locale, 'admin');
+    }
+    $this->component = new AbsenceWeekView($this->leaveRequestFacade, $this->translator);
 });
 
 it('defaults to current monday when weekStart is null', function (): void {
@@ -81,4 +88,17 @@ it('formats date range spanning two months with both month labels', function ():
     $this->component->weekStart = '2026-03-30';
 
     expect($this->component->getFormattedDateRange())->toBe('Mar 30 – Apr 3, 2026');
+});
+
+it('formats Polish weekly dates within a month and across month and year boundaries', function (): void {
+    $this->translator->setLocale('pl');
+
+    $this->component->weekStart = '2026-12-21';
+    expect($this->component->getFormattedDateRange())->toBe('21–25.12.2026');
+
+    $this->component->weekStart = '2026-03-30';
+    expect($this->component->getFormattedDateRange())->toBe('30.03 – 03.04.2026');
+
+    $this->component->weekStart = '2026-12-28';
+    expect($this->component->getFormattedDateRange())->toBe('28.12.2026 – 01.01.2027');
 });

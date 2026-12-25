@@ -31,6 +31,9 @@ beforeEach(function (): void {
     $this->translator = mock(TranslatorInterface::class);
     $this->translator->allows('trans')->andReturnUsing(fn (string $key) => match ($key) {
         'leave_request.status.approved' => 'Approved',
+        'calendar.date_format.full' => 'M j, Y',
+        'calendar.date_format.short' => 'M j',
+        'calendar.off_day' => '⛔ Off Day',
         default => $key,
     });
 
@@ -492,6 +495,9 @@ it('translates county codes in public holiday events', function (): void {
     $translator->allows('trans')->andReturnUsing(fn (string $key) => match ($key) {
         'subdivision.DE-BY' => 'Bavaria',
         'subdivision.DE-NW' => 'North Rhine-Westphalia',
+        'calendar.date_format.full' => 'M j, Y',
+        'calendar.date_format.short' => 'M j',
+        'calendar.off_day' => '⛔ Off Day',
         default => $key,
     });
 

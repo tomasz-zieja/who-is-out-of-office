@@ -6,6 +6,7 @@ namespace App\Module\Admin\Twig\Components;
 
 use App\Shared\DTO\Dashboard\DailyAbsenceSummaryDTO;
 use App\Shared\Facade\LeaveRequestFacadeInterface;
+use Symfony\Contracts\Translation\TranslatorInterface;
 use Symfony\UX\LiveComponent\Attribute\AsLiveComponent;
 use Symfony\UX\LiveComponent\Attribute\LiveAction;
 use Symfony\UX\LiveComponent\Attribute\LiveProp;
@@ -21,6 +22,7 @@ class AbsenceWeekView
 
     public function __construct(
         private readonly LeaveRequestFacadeInterface $leaveRequestFacade,
+        private readonly TranslatorInterface $translator,
     ) {
     }
 
@@ -54,11 +56,20 @@ class AbsenceWeekView
         $monday = $this->getWeekStartDate();
         $friday = $monday->modify('+4 days');
 
-        if ($monday->format('M') === $friday->format('M')) {
-            return sprintf('%s %s–%s, %s', $monday->format('M'), $monday->format('j'), $friday->format('j'), $friday->format('Y'));
-        }
+        $range = match (true) {
+            $monday->format('Y-m') === $friday->format('Y-m') => 'same_month',
+            $monday->format('Y') === $friday->format('Y') => 'same_year',
+            default => 'different_years',
+        };
 
-        return sprintf('%s %s – %s %s, %s', $monday->format('M'), $monday->format('j'), $friday->format('M'), $friday->format('j'), $friday->format('Y'));
+        $prefix = 'dashboard.week_strip.date_range.'.$range;
+
+        return sprintf(
+            '%s%s%s',
+            $monday->format($this->translator->trans($prefix.'.start', domain: 'admin')),
+            $this->translator->trans($prefix.'.separator', domain: 'admin'),
+            $friday->format($this->translator->trans($prefix.'.end', domain: 'admin')),
+        );
     }
 
     private function getWeekStartDate(): \DateTimeImmutable
