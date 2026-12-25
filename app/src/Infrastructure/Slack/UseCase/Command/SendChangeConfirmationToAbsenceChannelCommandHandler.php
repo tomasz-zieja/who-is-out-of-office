@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace App\Infrastructure\Slack\UseCase\Command;
 
 use App\Infrastructure\Slack\DTO\Slack\InteractiveNotificationDTO;
+use App\Infrastructure\Slack\Service\SlackMessageTranslator;
 use App\Shared\DTO\LeaveRequest\LeaveRequestDTO;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\Routing\Generator\UrlGeneratorInterface;
@@ -15,6 +16,7 @@ class SendChangeConfirmationToAbsenceChannelCommandHandler
     public function __construct(
         private readonly HttpClientInterface $httpClient,
         private readonly UrlGeneratorInterface $urlGenerator,
+        private readonly SlackMessageTranslator $messages,
     ) {
     }
 
@@ -27,17 +29,17 @@ class SendChangeConfirmationToAbsenceChannelCommandHandler
         $userDTO = $leaveRequestDTO->user;
 
         $messageReply = sprintf(
-            '%s, absence for %s %s (%s - %s).',
-            $notificationDTO->status->name,
+            $this->messages->trans('request.confirmation.summary'),
+            $this->messages->trans('status.'.$notificationDTO->status->value),
             $userDTO->firstName,
             $userDTO->lastName,
-            $leaveRequestDTO->startDate->format('M d, Y'),
-            $leaveRequestDTO->endDate->format('M d, Y')
+            $leaveRequestDTO->startDate->format($this->messages->trans('date.full')),
+            $leaveRequestDTO->endDate->format($this->messages->trans('date.full'))
         );
 
         if (!is_null($leaveRequestDTO->approvedBy)) {
             $messageReply .= sprintf(
-                ' By: %s %s',
+                $this->messages->trans('request.confirmation.by'),
                 $leaveRequestDTO->approvedBy->firstName,
                 $leaveRequestDTO->approvedBy->lastName,
             );
@@ -45,16 +47,16 @@ class SendChangeConfirmationToAbsenceChannelCommandHandler
 
         if (true === $leaveRequestDTO->isAutoApproved) {
             $messageReply = sprintf(
-                'Already auto approved - %s %s (%s - %s).',
+                $this->messages->trans('request.confirmation.auto_approved'),
                 $userDTO->firstName,
                 $userDTO->lastName,
-                $leaveRequestDTO->startDate->format('M d, Y'),
-                $leaveRequestDTO->endDate->format('M d, Y')
+                $leaveRequestDTO->startDate->format($this->messages->trans('date.full')),
+                $leaveRequestDTO->endDate->format($this->messages->trans('date.full'))
             );
         }
 
         $messageReply .= sprintf(
-            ' <%s|Details>',
+            $this->messages->trans('common.details_link'),
             $this->urlGenerator->generate(
                 'app_dashboard_app_leave_request_detail',
                 ['entityId' => $leaveRequestDTO->id->toString()],
