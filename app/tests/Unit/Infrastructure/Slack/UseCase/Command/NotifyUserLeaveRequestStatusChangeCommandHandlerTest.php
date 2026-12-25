@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 use App\Infrastructure\Slack\UseCase\Command\NotifyUserLeaveRequestStatusChangeCommandHandler;
 use App\Shared\Enum\LeaveRequestStatusEnum;
+use App\Tests\_fixtures\Infrastructure\Slack\SlackMessageTranslatorFixture;
 use App\Tests\_fixtures\Shared\DTO\LeaveRequest\LeaveRequestDTOFixture;
 use App\Tests\_fixtures\Shared\DTO\UserDTOFixture;
 use Ramsey\Uuid\Uuid;
@@ -18,7 +19,8 @@ beforeEach(function (): void {
 
     $this->handler = new NotifyUserLeaveRequestStatusChangeCommandHandler(
         chatter: $this->chatter,
-        urlGenerator: $this->urlGenerator
+        urlGenerator: $this->urlGenerator,
+        messages: SlackMessageTranslatorFixture::create(),
     );
 });
 
