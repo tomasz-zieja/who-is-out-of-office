@@ -6,6 +6,7 @@ use App\Infrastructure\Slack\Exception\SlackNotificationPersistenceException;
 use App\Infrastructure\Slack\Repository\LeaveRequestSlackNotificationRepositoryInterface;
 use App\Infrastructure\Slack\UseCase\Command\NotifyNewLeaveRequestCommandHandler;
 use App\Shared\Enum\LeaveRequestStatusEnum;
+use App\Tests\_fixtures\Infrastructure\Slack\SlackMessageTranslatorFixture;
 use App\Tests\_fixtures\Shared\DTO\LeaveRequest\LeaveRequestDTOFixture;
 use Ramsey\Uuid\Uuid;
 use Symfony\Component\Notifier\Bridge\Slack\SlackOptions;
@@ -25,6 +26,7 @@ beforeEach(function (): void {
         urlGenerator: $this->urlGenerator,
         chatter: $this->chatter,
         slackNotificationRepository: $this->slackNotificationRepository,
+        messages: SlackMessageTranslatorFixture::create(),
     );
 });
 
@@ -174,4 +176,32 @@ it('wraps notification persistence failures after sending', function (): void {
         $this->handler->handle($leaveRequestDTO);
     })
         ->toThrow(SlackNotificationPersistenceException::class, $exception->getMessage());
+});
+
+it('sends a Polish request notification when Polish is selected', function (): void {
+    $leaveRequest = LeaveRequestDTOFixture::create([
+        'startDate' => new DateTimeImmutable('2027-01-11'),
+        'endDate' => new DateTimeImmutable('2027-01-15'),
+    ]);
+    $handler = new NotifyNewLeaveRequestCommandHandler(
+        requestsApproveChannelId: $this->requestsApproveChannelId,
+        urlGenerator: $this->urlGenerator,
+        chatter: $this->chatter,
+        slackNotificationRepository: $this->slackNotificationRepository,
+        messages: SlackMessageTranslatorFixture::create('pl'),
+    );
+    $this->urlGenerator->expects('generate')->once()->andReturn('https://example.com/user');
+    $this->chatter->expects('send')->once()->withArgs(function (ChatMessage $message): bool {
+        $options = $message->getOptions();
+        expect($options)->toBeInstanceOf(SlackOptions::class);
+        $blocks = $options->toArray()['blocks'];
+        expect($message->getSubject())->toBe('Wniosek o nieobecność do zatwierdzenia')
+            ->and($blocks[0]['text']['text'])->toStartWith('Nowy wniosek o nieobecność')
+            ->and($blocks[3]['fields'][0]['text'])->toBe('*Termin:* 11.01.2027 – 15.01.2027')
+            ->and($blocks[4]['elements'][0]['text']['text'])->toBe(' ✅ Zatwierdź ')
+            ->and($blocks[4]['elements'][1]['text']['text'])->toBe(' 🚫 Odrzuć ');
+
+        return true;
+    })->andReturnNull();
+    $handler->handle($leaveRequest);
 });
