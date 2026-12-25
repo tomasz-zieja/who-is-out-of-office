@@ -26,5 +26,6 @@ it('renders Polish and English Slack messages and dates', function (): void {
         ->and($polish->trans('digest.header'))->toBe('✨ Podsumowanie tygodnia')
         ->and($date->format($polish->trans('date.full')))->toBe('11.01.2027')
         ->and($date->format($english->trans('date.full')))->toBe('Jan 11, 2027')
-        ->and($english->trans('request.new.approve'))->toBe(' ✅ Approve ');
+        ->and(sprintf($english->trans('request.new.view'), 'https://example.com/request'))->toBe('<https://example.com/request|View request>')
+        ->and(sprintf($polish->trans('request.new.view'), 'https://example.com/request'))->toBe('<https://example.com/request|Zobacz wniosek>');
 });

@@ -8,7 +8,6 @@ use App\Infrastructure\Slack\Exception\SlackNotificationPersistenceException;
 use App\Infrastructure\Slack\Repository\LeaveRequestSlackNotificationRepositoryInterface;
 use App\Infrastructure\Slack\Service\SlackMessageTranslator;
 use App\Shared\DTO\LeaveRequest\LeaveRequestDTO;
-use App\Shared\Enum\LeaveRequestStatusEnum;
 use Symfony\Component\DependencyInjection\Attribute\Autowire;
 use Symfony\Component\Notifier\Bridge\Slack\SlackOptions;
 use Symfony\Component\Notifier\ChatterInterface;
@@ -83,27 +82,17 @@ class NotifyNewLeaveRequestCommandHandler
                     ],
                 ],
                 [
-                    'type' => 'actions',
-                    'elements' => [
-                        [
-                            'type' => 'button',
-                            'text' => ['type' => 'plain_text', 'text' => $this->messages->trans('request.new.approve'), 'emoji' => true],
-                            'style' => 'primary',
-                            'value' => sprintf(
-                                'leave-request_%s_%s',
-                                LeaveRequestStatusEnum::Approved->value,
-                                $leaveRequestDTO->id->toString()
+                    'type' => 'section',
+                    'text' => [
+                        'type' => 'mrkdwn',
+                        'text' => sprintf(
+                            $this->messages->trans('request.new.view'),
+                            $this->urlGenerator->generate(
+                                'app_dashboard_app_leave_request_detail',
+                                ['entityId' => $leaveRequestDTO->id->toString()],
+                                UrlGeneratorInterface::ABSOLUTE_URL
                             ),
-                        ],
-                        [
-                            'type' => 'button',
-                            'text' => ['type' => 'plain_text', 'text' => $this->messages->trans('request.new.reject'), 'emoji' => true],
-                            'value' => sprintf(
-                                'leave-request_%s_%s',
-                                LeaveRequestStatusEnum::Rejected->value,
-                                $leaveRequestDTO->id->toString()
-                            ),
-                        ],
+                        ),
                     ],
                 ],
             ],

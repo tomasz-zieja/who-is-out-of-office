@@ -7,9 +7,7 @@ module.controllers:
     resource: ../src/Module/**/*Controller.php
     type: attribute
 
-slack.controllers:
-    resource: ../src/Infrastructure/Slack/Controller/*Controller.php
-    type: attribute
+# ComNet uses Slack for outbound notifications only; do not expose the interactive approval endpoint.
 
 ical.controllers:
     resource: ../src/Infrastructure/Ical/Controller/*Controller.php

@@ -38,6 +38,7 @@ it('sends slack notification with correct message structure', function () {
     ]);
 
     $expectedUrl = 'https://example.com/app/dashboard/users/detail/'.$leaveRequestDTO->user->id;
+    $expectedRequestUrl = 'https://example.com/app/dashboard/leave-request/'.$leaveRequestDTO->id->toString();
 
     $this->urlGenerator
         ->expects('generate')
@@ -49,6 +50,16 @@ it('sends slack notification with correct message structure', function () {
         )
         ->andReturn($expectedUrl);
 
+    $this->urlGenerator
+        ->expects('generate')
+        ->once()
+        ->with(
+            'app_dashboard_app_leave_request_detail',
+            ['entityId' => $leaveRequestDTO->id->toString()],
+            UrlGeneratorInterface::ABSOLUTE_URL
+        )
+        ->andReturn($expectedRequestUrl);
+
     $sentMessage = new SlackSentMessage(
         new ChatMessage('test'),
         'slack',
@@ -59,7 +70,7 @@ it('sends slack notification with correct message structure', function () {
     $this->chatter
         ->expects('send')
         ->once()
-        ->withArgs(function (ChatMessage $message) use ($leaveRequestDTO, $expectedUrl) {
+        ->withArgs(function (ChatMessage $message) use ($leaveRequestDTO, $expectedUrl, $expectedRequestUrl) {
             $options = $message->getOptions();
 
             expect($options)->toBeInstanceOf(SlackOptions::class);
@@ -92,22 +103,11 @@ it('sends slack notification with correct message structure', function () {
                     $leaveRequestDTO->startDate->format('M d, Y'),
                     $leaveRequestDTO->endDate->format('M d, Y')
                 ))
-                ->and($blocks[4]['type'])->toBe('actions')
-                ->and($blocks[4]['elements'][0]['type'])->toBe('button')
-                ->and($blocks[4]['elements'][0]['text']['text'])->toBe(' ✅ Approve ')
-                ->and($blocks[4]['elements'][0]['style'])->toBe('primary')
-                ->and($blocks[4]['elements'][0]['value'])->toBe(sprintf(
-                    'leave-request_%s_%s',
-                    LeaveRequestStatusEnum::Approved->value,
-                    $leaveRequestDTO->id->toString()
-                ))
-                ->and($blocks[4]['elements'][1]['type'])->toBe('button')
-                ->and($blocks[4]['elements'][1]['text']['text'])->toBe(' 🚫 Reject ')
-                ->and($blocks[4]['elements'][1]['value'])->toBe(sprintf(
-                    'leave-request_%s_%s',
-                    LeaveRequestStatusEnum::Rejected->value,
-                    $leaveRequestDTO->id->toString()
-                ))
+                ->and($blocks[4]['type'])->toBe('section')
+                ->and($blocks[4]['text']['type'])->toBe('mrkdwn')
+                ->and($blocks[4]['text']['text'])->toBe(sprintf('<%s|View request>', $expectedRequestUrl))
+                ->and(array_column($blocks, 'type'))->not->toContain('actions')
+                ->and(count($blocks))->toBe(5)
                 ->and($options->toArray()['channel'])->toBe($this->requestsApproveChannelId)
                 ->and($message->getSubject())->toBe('Absence Approval Request');
 
@@ -136,7 +136,7 @@ it('does not save notification when chatter returns null', function () {
 
     $this->urlGenerator
         ->expects('generate')
-        ->once()
+        ->twice()
         ->andReturn('https://example.com/test');
 
     $this->chatter
@@ -161,7 +161,7 @@ it('wraps notification persistence failures after sending', function (): void {
 
     $this->urlGenerator
         ->expects('generate')
-        ->once()
+        ->twice()
         ->andReturn('https://example.com/test');
     $this->chatter
         ->expects('send')
@@ -190,7 +190,16 @@ it('sends a Polish request notification when Polish is selected', function (): v
         slackNotificationRepository: $this->slackNotificationRepository,
         messages: SlackMessageTranslatorFixture::create('pl'),
     );
-    $this->urlGenerator->expects('generate')->once()->andReturn('https://example.com/user');
+    $this->urlGenerator->expects('generate')->once()->with(
+        'app_dashboard_app_users_detail',
+        ['entityId' => $leaveRequest->user->id],
+        UrlGeneratorInterface::ABSOLUTE_URL
+    )->andReturn('https://example.com/user');
+    $this->urlGenerator->expects('generate')->once()->with(
+        'app_dashboard_app_leave_request_detail',
+        ['entityId' => $leaveRequest->id->toString()],
+        UrlGeneratorInterface::ABSOLUTE_URL
+    )->andReturn('https://example.com/request');
     $this->chatter->expects('send')->once()->withArgs(function (ChatMessage $message): bool {
         $options = $message->getOptions();
         expect($options)->toBeInstanceOf(SlackOptions::class);
@@ -198,8 +207,9 @@ it('sends a Polish request notification when Polish is selected', function (): v
         expect($message->getSubject())->toBe('Wniosek o nieobecność do zatwierdzenia')
             ->and($blocks[0]['text']['text'])->toStartWith('Nowy wniosek o nieobecność')
             ->and($blocks[3]['fields'][0]['text'])->toBe('*Termin:* 11.01.2027 – 15.01.2027')
-            ->and($blocks[4]['elements'][0]['text']['text'])->toBe(' ✅ Zatwierdź ')
-            ->and($blocks[4]['elements'][1]['text']['text'])->toBe(' 🚫 Odrzuć ');
+            ->and($blocks[4]['type'])->toBe('section')
+            ->and($blocks[4]['text']['text'])->toBe('<https://example.com/request|Zobacz wniosek>')
+            ->and(array_column($blocks, 'type'))->not->toContain('actions');
 
         return true;
     })->andReturnNull();
