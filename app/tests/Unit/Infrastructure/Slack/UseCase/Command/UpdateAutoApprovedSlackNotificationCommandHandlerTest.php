@@ -5,6 +5,7 @@ declare(strict_types=1);
 use App\Infrastructure\Slack\DTO\LeaveRequestSlackNotificationDTO;
 use App\Infrastructure\Slack\Repository\LeaveRequestSlackNotificationRepositoryInterface;
 use App\Infrastructure\Slack\UseCase\Command\UpdateAutoApprovedSlackNotificationCommandHandler;
+use App\Tests\_fixtures\Infrastructure\Slack\SlackMessageTranslatorFixture;
 use App\Tests\_fixtures\Shared\DTO\LeaveRequest\LeaveRequestDTOFixture;
 use Symfony\Component\Notifier\Bridge\Slack\UpdateMessageSlackOptions;
 use Symfony\Component\Notifier\ChatterInterface;
@@ -20,6 +21,7 @@ beforeEach(function (): void {
         slackNotificationRepository: $this->slackNotificationRepository,
         chatter: $this->chatter,
         urlGenerator: $this->urlGenerator,
+        messages: SlackMessageTranslatorFixture::create(),
     );
 });
 
