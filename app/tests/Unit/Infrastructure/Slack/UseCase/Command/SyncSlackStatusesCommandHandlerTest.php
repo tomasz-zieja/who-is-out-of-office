@@ -2,16 +2,17 @@
 
 declare(strict_types=1);
 
-use App\Infrastructure\Slack\UseCase\Command\ClearSlackStatusCommandHandler;
 use App\Infrastructure\Slack\DTO\SlackHolidayStatusCandidateDTO;
 use App\Infrastructure\Slack\DTO\SlackHolidayStatusDTO;
 use App\Infrastructure\Slack\Repository\SlackHolidayStatusRepositoryInterface;
 use App\Infrastructure\Slack\Service\HolidayStatusTextBuilder;
+use App\Infrastructure\Slack\UseCase\Command\ClearSlackStatusCommandHandler;
 use App\Infrastructure\Slack\UseCase\Command\SetSlackStatusCommandHandler;
 use App\Infrastructure\Slack\UseCase\Command\SyncSlackStatusesCommandHandler;
 use App\Shared\DTO\LeaveRequest\LeaveRequestTypeDTO;
 use App\Shared\Facade\AppSettingsFacadeInterface;
 use App\Shared\Facade\LeaveRequestFacadeInterface;
+use App\Tests\_fixtures\Infrastructure\Slack\SlackMessageTranslatorFixture;
 use App\Tests\_fixtures\Shared\DTO\Holiday\PublicHolidayDTOFixture;
 use App\Tests\_fixtures\Shared\DTO\LeaveRequest\LeaveRequestDTOFixture;
 use App\Tests\_fixtures\Shared\DTO\LeaveRequest\LeaveRequestTypeDTOFixture;
@@ -44,6 +45,7 @@ beforeEach(function (): void {
         $this->holidayStatusRepository,
         $this->holidayStatusTextBuilder,
         $this->clock,
+        SlackMessageTranslatorFixture::create(),
     );
 });
 
